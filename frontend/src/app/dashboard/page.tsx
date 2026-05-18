@@ -5,8 +5,17 @@ import { GlassCard } from "@/components/glass-card";
 import { PageShell } from "@/components/page-shell";
 import { XpBar } from "@/components/xp-bar";
 import { LevelBadge } from "@/components/level-badge";
+import { WordOfDay } from "@/components/word-of-day";
+import { Counter } from "@/components/counter";
+import { Avatar } from "@/components/avatar";
 import { useAuth } from "@/lib/store";
-import { DAILY_CHALLENGES, BADGES, LESSONS, PROGRESS_DATA } from "@/lib/mock-data";
+import {
+  DAILY_CHALLENGES,
+  ACHIEVEMENTS,
+  LESSONS,
+  PROGRESS_DATA,
+  RARITY_STYLES
+} from "@/lib/mock-data";
 import {
   Flame,
   Trophy,
@@ -15,7 +24,11 @@ import {
   Target,
   CheckCircle2,
   Circle,
-  TrendingUp
+  TrendingUp,
+  BookOpen,
+  BookOpenCheck,
+  Mic,
+  Zap
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -34,44 +47,67 @@ export default function DashboardPage() {
   const level = user?.level ?? "B1";
   const nextLevelXp = 2000;
 
+  const earnedAchievements = ACHIEVEMENTS.filter((a) => a.earned).slice(0, 6);
+
   return (
     <PageShell>
       {/* Greeting */}
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold tracking-tight">
-          Hallo, <span className="neon-text">{username}</span>! 👋
-        </h1>
-        <p className="text-slate-600 dark:text-slate-300 mt-1">
-          Готов(а) к новой порции немецкого?
-        </p>
+      <div className="mb-6 flex items-start justify-between gap-4 flex-wrap">
+        <div className="flex items-center gap-4">
+          <Avatar name={username} size="lg" />
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              Hallo, <span className="neon-text">{username}</span>! 👋
+            </h1>
+            <p className="text-slate-600 dark:text-slate-300 mt-0.5 text-sm sm:text-base">
+              Готов(а) к новой порции немецкого?
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/chat" className="btn-primary text-sm">
+            <Sparkles className="w-4 h-4" /> Поговорить с AI
+          </Link>
+          <Link href="/lessons" className="btn-ghost text-sm">
+            <BookOpen className="w-4 h-4" /> Урок
+          </Link>
+        </div>
       </div>
 
       <div className="grid lg:grid-cols-3 gap-5">
-        {/* Stats */}
+        {/* Hero stats */}
         <GlassCard className="lg:col-span-2">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <div className="text-xs text-slate-500 dark:text-slate-400">Твой уровень</div>
               <div className="flex items-center gap-3 mt-1">
                 <LevelBadge level={level} className="text-base px-3 py-1.5" />
-                <span className="text-2xl font-bold">{xp.toLocaleString()} XP</span>
+                <span className="text-2xl font-bold">
+                  <Counter to={xp} /> XP
+                </span>
               </div>
             </div>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-2">
               <div className="chip">
                 <Flame className="w-4 h-4 text-amber-500" />
-                <span className="font-semibold">{streak}-day streak</span>
+                <span className="font-semibold">
+                  <Counter to={streak} />-day streak
+                </span>
               </div>
               <div className="chip">
                 <Trophy className="w-4 h-4 text-yellow-500" />
                 <span className="font-semibold">Top 12%</span>
+              </div>
+              <div className="chip">
+                <Zap className="w-4 h-4 text-violet-500" />
+                <span className="font-semibold">{earnedAchievements.length} наград</span>
               </div>
             </div>
           </div>
           <div className="mt-5">
             <XpBar current={xp} max={nextLevelXp} label="До следующего уровня" />
           </div>
-          <div className="mt-6 h-40">
+          <div className="mt-6 h-44">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={PROGRESS_DATA}>
                 <defs>
@@ -97,31 +133,35 @@ export default function DashboardPage() {
         </GlassCard>
 
         {/* AI recommendations */}
-        <GlassCard>
-          <div className="flex items-center gap-2 mb-3">
-            <div className="w-8 h-8 rounded-lg bg-neon-gradient flex items-center justify-center text-white">
+        <GlassCard className="relative overflow-hidden">
+          <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-neon-gradient opacity-20 blur-3xl pointer-events-none" />
+          <div className="flex items-center gap-2 mb-3 relative">
+            <div className="w-8 h-8 rounded-lg bg-neon-gradient flex items-center justify-center text-white shadow-glow">
               <Sparkles className="w-4 h-4" />
             </div>
             <h2 className="font-semibold">AI рекомендует</h2>
           </div>
-          <ul className="space-y-2.5 text-sm">
+          <ul className="space-y-2.5 text-sm relative">
             <li className="flex gap-2">
               <Target className="w-4 h-4 text-brand-500 mt-0.5 shrink-0" />
-              Повтори спряжение глаголов в Präsens — у тебя 3 ошибки за неделю.
+              <span>Повтори спряжение глаголов в Präsens — у тебя 3 ошибки за неделю.</span>
             </li>
             <li className="flex gap-2">
               <Target className="w-4 h-4 text-brand-500 mt-0.5 shrink-0" />
-              Попробуй сценарий «Собеседование» — это твой следующий шаг к B2.
+              <span>Попробуй сценарий <b>«Собеседование»</b> — это твой следующий шаг к B2.</span>
             </li>
             <li className="flex gap-2">
               <Target className="w-4 h-4 text-brand-500 mt-0.5 shrink-0" />
-              Выучи 5 слов из категории «Wirtschaft».
+              <span>Выучи 5 слов из категории <b>«Wirtschaft»</b>.</span>
             </li>
           </ul>
-          <Link href="/chat" className="btn-primary w-full mt-5">
+          <Link href="/chat" className="btn-primary w-full mt-5 relative">
             Начать диалог <ArrowRight className="w-4 h-4" />
           </Link>
         </GlassCard>
+
+        {/* Word of the day */}
+        <WordOfDay />
 
         {/* Daily challenges */}
         <GlassCard>
@@ -148,6 +188,24 @@ export default function DashboardPage() {
               </li>
             ))}
           </ul>
+          <div className="mt-4 pt-4 border-t border-slate-200/50 dark:border-white/5 grid grid-cols-4 gap-2 text-center">
+            <Link href="/chat" className="glass !p-2 hover:scale-105 transition">
+              <Sparkles className="w-4 h-4 mx-auto text-brand-500" />
+              <span className="text-[10px] block mt-1">Chat</span>
+            </Link>
+            <Link href="/dictionary" className="glass !p-2 hover:scale-105 transition">
+              <BookOpenCheck className="w-4 h-4 mx-auto text-violet-500" />
+              <span className="text-[10px] block mt-1">Dict</span>
+            </Link>
+            <Link href="/speaking" className="glass !p-2 hover:scale-105 transition">
+              <Mic className="w-4 h-4 mx-auto text-rose-500" />
+              <span className="text-[10px] block mt-1">Speak</span>
+            </Link>
+            <Link href="/lessons" className="glass !p-2 hover:scale-105 transition">
+              <BookOpen className="w-4 h-4 mx-auto text-emerald-500" />
+              <span className="text-[10px] block mt-1">Lessons</span>
+            </Link>
+          </div>
         </GlassCard>
 
         {/* Continue learning */}
@@ -166,7 +224,7 @@ export default function DashboardPage() {
               <Link
                 key={lesson.id}
                 href={`/lessons/${lesson.id}`}
-                className="glass p-4 hover:scale-[1.01] transition flex flex-col gap-2"
+                className="glass p-4 hover:scale-[1.01] hover:-translate-y-0.5 transition flex flex-col gap-2"
               >
                 <div className="flex items-center justify-between">
                   <LevelBadge level={lesson.level} />
@@ -181,32 +239,35 @@ export default function DashboardPage() {
           </div>
         </GlassCard>
 
-        {/* Badges */}
+        {/* Achievements */}
         <GlassCard>
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <Trophy className="w-5 h-5 text-yellow-500" />
-              <h2 className="font-semibold">Бейджи</h2>
+              <h2 className="font-semibold">Награды</h2>
             </div>
-            <span className="text-xs text-slate-500">
-              {BADGES.filter((b) => b.earned).length}/{BADGES.length}
-            </span>
+            <Link href="/achievements" className="text-xs neon-text font-medium">
+              Все →
+            </Link>
           </div>
           <div className="grid grid-cols-3 gap-3">
-            {BADGES.map((b) => (
-              <div
-                key={b.id}
-                title={b.description}
-                className={`aspect-square rounded-xl flex flex-col items-center justify-center gap-1 text-center p-2 transition ${
-                  b.earned
-                    ? "bg-neon-gradient text-white shadow-glow"
-                    : "bg-white/40 dark:bg-white/5 grayscale opacity-50"
-                }`}
-              >
-                <span className="text-2xl">{b.emoji}</span>
-                <span className="text-[10px] font-semibold leading-tight">{b.name}</span>
-              </div>
-            ))}
+            {ACHIEVEMENTS.slice(0, 6).map((b) => {
+              const r = RARITY_STYLES[b.rarity];
+              return (
+                <div
+                  key={b.id}
+                  title={`${b.description}${b.progressLabel ? ` · ${b.progressLabel}` : ""}`}
+                  className={`aspect-square rounded-xl flex flex-col items-center justify-center gap-1 text-center p-2 transition ring-1 ${r.ring} ${
+                    b.earned
+                      ? "bg-neon-gradient text-white shadow-glow"
+                      : `${r.bg} grayscale opacity-60 hover:opacity-100`
+                  }`}
+                >
+                  <span className="text-2xl">{b.emoji}</span>
+                  <span className="text-[9px] font-semibold leading-tight">{b.name}</span>
+                </div>
+              );
+            })}
           </div>
         </GlassCard>
       </div>
