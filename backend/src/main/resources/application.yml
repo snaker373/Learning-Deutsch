@@ -1,0 +1,45 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: learning-deutsch-backend
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/learning_deutsch}
+    username: ${SPRING_DATASOURCE_USERNAME:ld_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:ld_password}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: false
+
+  data:
+    redis:
+      host: ${SPRING_REDIS_HOST:localhost}
+      port: ${SPRING_REDIS_PORT:6379}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-in-production-please-use-a-very-long-random-secret-string}
+    expiration-ms: 604800000   # 7 days
+  openai:
+    api-key: ${OPENAI_API_KEY:}
+    model: gpt-4o-mini
+  cors:
+    allowed-origins:
+      - http://localhost:3000
+
+logging:
+  level:
+    root: INFO
+    ai.learning.deutsch: DEBUG
