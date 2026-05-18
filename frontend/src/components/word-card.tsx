@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Volume2, Heart, Info, RotateCw, Languages } from "lucide-react";
+import { Volume2, Heart, ArrowUpRight, RotateCw } from "lucide-react";
 import { LevelBadge } from "./level-badge";
 import {
   type Word,
@@ -21,12 +21,9 @@ interface Props {
 }
 
 /**
- * 3D flippable word card.
- * - Front: German lemma + article + listen button
- * - Back: Russian translation + example with translation + plural/forms
- *
- * Click anywhere on the card body to flip. Action buttons (speak/favorite/
- * details) use stopPropagation so they don't trigger the flip.
+ * Editorial flashcard. Click the body to flip; the action row stays clickable.
+ * Front = German lemma in serif display. Back = Russian translation
+ * with example.
  */
 export function WordCard({ word, index = 0, favored, onToggleFavorite }: Props) {
   const [flipped, setFlipped] = useState(false);
@@ -53,21 +50,22 @@ export function WordCard({ word, index = 0, favored, onToggleFavorite }: Props) 
     onToggleFavorite?.(word.id);
   };
 
+  // Articles get a subtle earth tone — der/die/das visually distinct without rainbow chips
   const articleColor =
     word.article === "der"
-      ? "text-sky-500"
+      ? "text-level-b1"     /* deep blue */
       : word.article === "die"
-      ? "text-rose-500"
+      ? "text-level-c2"     /* warm rust */
       : word.article === "das"
-      ? "text-emerald-500"
+      ? "text-level-a1"     /* moss green */
       : "";
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, delay: Math.min(index * 0.02, 0.3) }}
-      className="[perspective:1200px] h-56"
+      transition={{ duration: 0.35, delay: Math.min(index * 0.02, 0.25) }}
+      className="[perspective:1400px] h-60"
     >
       <div
         role="button"
@@ -80,54 +78,51 @@ export function WordCard({ word, index = 0, favored, onToggleFavorite }: Props) 
           }
         }}
         aria-label={`Карточка ${word.lemma}. ${flipped ? "Перевод" : "Нажми, чтобы перевернуть"}.`}
-        className="relative w-full h-full cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-2xl [transform-style:preserve-3d] transition-transform duration-500 hover:scale-[1.02]"
-        style={{
-          transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)"
-        }}
+        className="relative w-full h-full cursor-pointer outline-none
+                   focus-visible:ring-2 focus-visible:ring-marigold-500
+                   rounded-xl [transform-style:preserve-3d]
+                   transition-transform duration-500"
+        style={{ transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)" }}
       >
-        {/* ======= FRONT (German) ======= */}
-        <div
-          className="glass !p-4 absolute inset-0 flex flex-col [backface-visibility:hidden]"
+        {/* ============== FRONT ============== */}
+        <article
+          className="absolute inset-0 [backface-visibility:hidden] flex flex-col
+                     bg-paper-50 dark:bg-ink-800
+                     border border-ink-900/10 dark:border-white/10
+                     rounded-xl p-4 shadow-soft dark:shadow-crisp-dark
+                     hover:shadow-lift hover:-translate-y-0.5 transition"
           aria-hidden={flipped}
         >
-          {/* Header chips */}
-          <div className="flex items-start justify-between gap-2 mb-2">
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <LevelBadge level={word.level} className="text-[10px] px-1.5 py-0.5" />
-              <span className="chip !py-0 !px-2 text-[10px]">
-                <span>{pos.emoji}</span>
-                <span className="hidden sm:inline">{pos.label}</span>
+          <header className="flex items-start justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <LevelBadge level={word.level} />
+              <span className="text-[10px] uppercase tracking-widest font-semibold text-ink-400 dark:text-ink-300">
+                {pos.label}
               </span>
             </div>
             {onToggleFavorite && (
               <button
                 onClick={handleFavorite}
-                className="text-slate-400 hover:text-rose-500 transition shrink-0"
-                aria-label="Favorite"
+                className="text-ink-400 hover:text-rust transition shrink-0"
+                aria-label="В избранное"
               >
-                <Heart
-                  className={cn(
-                    "w-4 h-4 transition",
-                    favored && "fill-rose-500 text-rose-500"
-                  )}
-                />
+                <Heart className={cn("w-4 h-4", favored && "fill-rust text-rust")} />
               </button>
             )}
-          </div>
+          </header>
 
-          {/* Centered lemma */}
           <div className="flex-1 flex flex-col items-center justify-center text-center px-2">
-            <h3 className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight break-words">
+            <h3 className="font-display text-3xl sm:text-4xl font-semibold leading-tight tracking-tight break-words text-ink-900 dark:text-paper-50">
               {word.article && (
-                <span className={cn("font-medium mr-1.5 text-xl sm:text-2xl", articleColor)}>
+                <span className={cn("font-normal mr-2 text-[0.7em]", articleColor)}>
                   {word.article}
                 </span>
               )}
-              <span>{word.lemma}</span>
+              {word.lemma}
             </h3>
             <button
               onClick={(e) => speak(e)}
-              className="mt-3 inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-brand-500 transition"
+              className="mt-3 inline-flex items-center gap-1.5 text-xs text-ink-500 dark:text-ink-300 hover:text-marigold-500 transition"
               aria-label="Listen"
             >
               <Volume2 className="w-3.5 h-3.5" />
@@ -135,90 +130,87 @@ export function WordCard({ word, index = 0, favored, onToggleFavorite }: Props) 
             </button>
           </div>
 
-          {/* Footer */}
-          <div className="flex items-center gap-2 pt-3 border-t border-slate-200/50 dark:border-white/5">
-            {topic && (
-              <span className="chip !py-0 !px-2 text-[10px]">
-                <span>{topic.emoji}</span>
+          <footer className="flex items-center justify-between pt-3 border-t border-ink-900/10 dark:border-white/8">
+            {topic ? (
+              <span className="chip">
+                <span aria-hidden>{topic.emoji}</span>
                 <span>{topic.label}</span>
               </span>
+            ) : (
+              <span />
             )}
-            <span className="ml-auto text-[10px] text-slate-400 flex items-center gap-1">
+            <span className="text-[10px] uppercase tracking-widest text-ink-400 inline-flex items-center gap-1">
               <RotateCw className="w-3 h-3" /> переверни
             </span>
-          </div>
-        </div>
+          </footer>
+        </article>
 
-        {/* ======= BACK (Russian translation) ======= */}
-        <div
-          className="glass-strong !p-4 absolute inset-0 flex flex-col bg-neon-gradient/5 [backface-visibility:hidden] [transform:rotateY(180deg)] ring-1 ring-brand-500/20"
+        {/* ============== BACK ============== */}
+        <article
+          className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]
+                     flex flex-col rounded-xl p-4
+                     bg-paper-100 dark:bg-ink-700
+                     border border-marigold-500/30
+                     shadow-lift"
           aria-hidden={!flipped}
         >
-          {/* Header */}
-          <div className="flex items-start justify-between gap-2 mb-2">
-            <div className="flex items-center gap-1.5">
-              <Languages className="w-4 h-4 text-brand-500" />
-              <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-400">
-                Перевод
-              </span>
-            </div>
+          <header className="flex items-center justify-between gap-2">
+            <span className="label-eyebrow">Перевод</span>
             <Link
               href={`/dictionary/${word.id}`}
               onClick={(e) => e.stopPropagation()}
-              className="text-slate-400 hover:text-brand-500 transition"
-              aria-label="More details"
+              className="text-ink-400 hover:text-marigold-500 transition"
+              aria-label="Подробнее"
               title="Подробнее"
             >
-              <Info className="w-4 h-4" />
+              <ArrowUpRight className="w-4 h-4" />
             </Link>
-          </div>
+          </header>
 
-          {/* Translation */}
           <div className="flex-1 flex flex-col justify-center text-center">
-            <p className="text-xl sm:text-2xl font-bold neon-text leading-tight break-words">
+            <p className="font-display text-2xl sm:text-3xl font-semibold leading-tight text-marigold-700 dark:text-marigold-300 break-words">
               {word.translation}
             </p>
-            {/* Plural / verb forms */}
+
             {(word.plural || word.forms) && (
-              <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400 font-mono italic line-clamp-2 px-2">
+              <p className="mt-2 text-[11px] font-mono text-ink-500 dark:text-ink-300 italic line-clamp-2 px-2">
                 {word.plural && `мн.: die ${word.plural}`}
                 {word.forms}
               </p>
             )}
-            {/* Example */}
+
             <div className="mt-3 px-2">
-              <p className="text-xs text-slate-700 dark:text-slate-200 font-medium leading-snug line-clamp-2">
+              <p className="font-serif text-sm text-ink-700 dark:text-paper-100 leading-snug line-clamp-2">
                 „{word.example}“
               </p>
               {word.exampleRu && (
-                <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 italic line-clamp-2">
+                <p className="mt-1 text-[11px] text-ink-500 dark:text-ink-300 italic line-clamp-2">
                   {word.exampleRu}
                 </p>
               )}
             </div>
           </div>
 
-          {/* Footer */}
-          <div className="flex items-center gap-2 pt-2 border-t border-slate-200/50 dark:border-white/5">
+          <footer className="flex items-center justify-between pt-2 border-t border-ink-900/10 dark:border-white/8">
             <button
               onClick={(e) => speak(e, word.example)}
-              className="text-slate-400 hover:text-brand-500 transition"
-              aria-label="Speak example"
+              className="text-ink-400 hover:text-marigold-500 transition"
+              aria-label="Прослушать пример"
               title="Прослушать пример"
             >
               <Volume2 className="w-3.5 h-3.5" />
             </button>
-            <div className="ml-auto flex items-center gap-1.5">
-              <span className="text-[10px] text-slate-400">freq</span>
-              <div className="w-12 h-1 bg-slate-200/60 dark:bg-white/5 rounded-full overflow-hidden">
+            <div className="flex items-center gap-1.5">
+              <span className="text-[10px] uppercase tracking-widest text-ink-400">freq</span>
+              <div className="w-12 h-[2px] bg-ink-900/10 dark:bg-white/10 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-neon-gradient transition-all"
+                  className="h-full bg-marigold-500 transition-all"
                   style={{ width: `${100 - rarity}%` }}
                 />
               </div>
             </div>
-          </div>
-        </div>
+          </footer>
+        </article>
       </div>
     </motion.div>
   );

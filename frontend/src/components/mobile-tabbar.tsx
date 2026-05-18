@@ -12,22 +12,29 @@ import {
 import { cn } from "@/lib/utils";
 
 const TABS = [
-  { href: "/dashboard", label: "Home", icon: LayoutDashboard },
-  { href: "/chat", label: "Chat", icon: MessageCircle },
-  { href: "/dictionary", label: "Dict", icon: BookOpenCheck },
-  { href: "/vocabulary", label: "Cards", icon: Library },
-  { href: "/achievements", label: "Awards", icon: Trophy }
+  { href: "/dashboard",    label: "Главная",  icon: LayoutDashboard },
+  { href: "/chat",         label: "Чат",      icon: MessageCircle },
+  { href: "/dictionary",   label: "Словарь",  icon: BookOpenCheck },
+  { href: "/vocabulary",   label: "Карточки", icon: Library },
+  { href: "/achievements", label: "Награды",  icon: Trophy }
 ];
 
 const HIDE_ON = ["/", "/login", "/register", "/onboarding"];
 
+/**
+ * Editorial mobile tabbar: flat, top-bordered strip pinned to the bottom.
+ * Active tab indicated by a marigold rule above the icon.
+ */
 export function MobileTabbar() {
   const pathname = usePathname() ?? "/";
   if (HIDE_ON.some((p) => pathname === p)) return null;
 
   return (
     <nav
-      className="lg:hidden fixed bottom-3 left-3 right-3 z-30 glass-strong px-2 py-1.5 flex items-center justify-around"
+      className="lg:hidden fixed bottom-0 inset-x-0 z-30
+                 bg-paper-50/95 dark:bg-ink-900/95 backdrop-blur
+                 border-t border-ink-900/10 dark:border-white/8
+                 px-2 py-1.5 flex items-center justify-around"
       aria-label="Mobile navigation"
     >
       {TABS.map(({ href, label, icon: Icon }) => {
@@ -37,14 +44,15 @@ export function MobileTabbar() {
             key={href}
             href={href}
             className={cn(
-              "flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-semibold transition relative",
-              active
-                ? "text-white"
-                : "text-slate-500 dark:text-slate-400"
+              "flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] font-medium relative",
+              active ? "text-marigold-500" : "text-ink-500 dark:text-ink-300"
             )}
           >
             {active && (
-              <span className="absolute inset-0 bg-neon-gradient rounded-xl shadow-glow -z-10" />
+              <span
+                aria-hidden
+                className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-6 h-[2px] rounded-full bg-marigold-500"
+              />
             )}
             <Icon className="w-5 h-5" />
             <span>{label}</span>

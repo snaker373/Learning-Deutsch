@@ -13,21 +13,26 @@ const SIZE = {
   xl: "w-20 h-20 text-2xl"
 };
 
+/**
+ * Editorial avatar — solid earth-tone tile with serif initial.
+ * Hue derived deterministically from the name, so users keep the same color.
+ */
 export function Avatar({ name, size = "md", className }: Props) {
   const initial = (name ?? "?").trim().charAt(0).toUpperCase() || "?";
-  // Stable hue from name
-  const hue =
-    Array.from(name ?? "x").reduce((h, c) => h + c.charCodeAt(0), 0) % 360;
-  const grad = `linear-gradient(135deg, hsl(${hue}, 80%, 60%), hsl(${(hue + 60) % 360}, 80%, 55%))`;
+  // Stable hue, but constrained to warm earth tones (20°–60° + 160°–200°)
+  const seed = Array.from(name ?? "x").reduce((h, c) => h + c.charCodeAt(0), 0);
+  const palette = ["#D97E0F", "#0F8862", "#1F6BAA", "#5848A8", "#9C3D8F", "#3F6B2F", "#B8410E"];
+  const bg = palette[seed % palette.length];
 
   return (
     <div
       className={cn(
-        "rounded-2xl flex items-center justify-center font-bold text-white shadow-glow",
+        "rounded-md flex items-center justify-center font-display font-semibold text-white shadow-soft",
         SIZE[size],
         className
       )}
-      style={{ background: grad }}
+      style={{ backgroundColor: bg }}
+      aria-hidden
     >
       {initial}
     </div>

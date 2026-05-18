@@ -2,11 +2,15 @@
 
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { GlassCard } from "./glass-card";
 import { LevelBadge } from "./level-badge";
 import { WORDS_OF_DAY } from "@/lib/mock-data";
-import { Sparkles, Volume2, Heart, ChevronRight } from "lucide-react";
+import { Volume2, Heart, ChevronRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
+/**
+ * Editorial "Слово дня" — magazine pull-quote treatment.
+ * Marigold accent rule, serif word, italic translation, clean actions.
+ */
 export function WordOfDay() {
   const [favored, setFavored] = useState(false);
 
@@ -26,57 +30,57 @@ export function WordOfDay() {
   };
 
   return (
-    <GlassCard className="relative overflow-hidden">
-      <div className="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-neon-gradient opacity-20 blur-3xl pointer-events-none" />
-      <div className="flex items-center justify-between mb-3 relative">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-neon-gradient-pink flex items-center justify-center text-white shadow-glow-pink">
-            <Sparkles className="w-4 h-4" />
-          </div>
-          <h2 className="font-semibold">Слово дня</h2>
-        </div>
+    <article className="surface !p-5 sm:!p-6 relative overflow-hidden">
+      <div className="flex items-center justify-between mb-3">
+        <span className="label-eyebrow">Слово дня</span>
         <LevelBadge level={word.level} />
       </div>
 
+      <div className="rule-accent mb-4" />
+
       <motion.div
         key={word.german}
-        initial={{ opacity: 0, y: 8 }}
+        initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative"
       >
-        <div className="text-3xl font-bold tracking-tight">
+        <h3 className="font-display text-3xl sm:text-4xl font-semibold leading-[1.05] tracking-tight">
           {word.article && (
-            <span className="text-slate-400 mr-2">{word.article}</span>
+            <span
+              className={cn(
+                "font-normal mr-2 text-[0.65em]",
+                word.article === "der" && "text-level-b1",
+                word.article === "die" && "text-level-c2",
+                word.article === "das" && "text-level-a1"
+              )}
+            >
+              {word.article}
+            </span>
           )}
-          <span className="neon-text">{word.german}</span>
-        </div>
-        <div className="text-sm text-slate-600 dark:text-slate-300 mt-1 font-medium">
+          {word.german}
+        </h3>
+        <p className="mt-2 text-base text-ink-600 dark:text-ink-200">
           {word.translation}
-        </div>
-        <div className="text-xs text-slate-500 dark:text-slate-400 mt-3 italic">
-          “{word.example}”
-        </div>
+        </p>
+        <p className="mt-3 font-serif italic text-sm text-ink-500 dark:text-ink-300">
+          „{word.example}“
+        </p>
       </motion.div>
 
-      <div className="flex items-center gap-2 mt-4">
+      <div className="flex items-center gap-2 mt-5">
         <button onClick={speak} className="btn-ghost flex-1">
           <Volume2 className="w-4 h-4" /> Слушать
         </button>
         <button
           onClick={() => setFavored((f) => !f)}
-          className="btn-ghost px-3"
+          className="btn-ghost !px-3"
           aria-label="Favorite"
         >
-          <Heart
-            className={`w-4 h-4 transition ${
-              favored ? "fill-rose-500 text-rose-500" : ""
-            }`}
-          />
+          <Heart className={cn("w-4 h-4", favored && "fill-rust text-rust")} />
         </button>
-        <button className="btn-primary px-3" aria-label="Next">
+        <button className="btn-primary !px-3" aria-label="Next">
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>
-    </GlassCard>
+    </article>
   );
 }

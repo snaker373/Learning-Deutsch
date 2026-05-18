@@ -1,13 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Fraunces } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/toast";
 import { CommandPaletteProvider } from "@/components/command-palette";
 import { MobileTabbar } from "@/components/mobile-tabbar";
-import { Aurora } from "@/components/aurora";
 
-const inter = Inter({ subsets: ["latin", "cyrillic"], variable: "--font-inter" });
+const inter = Inter({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-inter",
+  display: "swap"
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-fraunces",
+  weight: ["400", "500", "600", "700", "800"],
+  axes: ["SOFT", "opsz"],
+  display: "swap"
+});
 
 export const metadata: Metadata = {
   title: "Learning Deutsch — AI German Tutor",
@@ -27,8 +38,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f7ff" },
-    { media: "(prefers-color-scheme: dark)", color: "#070b18" }
+    { media: "(prefers-color-scheme: light)", color: "#FBF8F3" },
+    { media: "(prefers-color-scheme: dark)", color: "#0E0D0C" }
   ],
   width: "device-width",
   initialScale: 1,
@@ -41,10 +52,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={inter.variable}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${fraunces.variable}`}>
       <body className="font-sans antialiased">
         <ThemeProvider>
-          <Aurora />
           <Toaster>
             <CommandPaletteProvider>
               {children}

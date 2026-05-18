@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { GlassCard } from "@/components/glass-card";
 import { PageShell } from "@/components/page-shell";
 import { LevelBadge } from "@/components/level-badge";
 import { TypingIndicator } from "@/components/typing-indicator";
@@ -26,6 +25,7 @@ import {
   Wand2,
   X
 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const LEVELS: Level[] = ["A1", "A2", "B1", "B2", "C1", "C2"];
 
@@ -71,7 +71,7 @@ function newConversation(scenario: string, level: Level): Conversation {
         id: "welcome",
         role: "ai",
         content:
-          "Hallo! Ich bin dein KI-Tutor. Wir können auf Deutsch reden — keine Angst vor Fehlern. Ich korrigiere und erkläre alles. 😊",
+          "Hallo! Ich bin dein KI-Tutor. Wir können auf Deutsch reden — keine Angst vor Fehlern. Ich korrigiere und erkläre alles.",
         createdAt: new Date().toISOString()
       }
     ],
@@ -95,7 +95,6 @@ export default function ChatPage() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Hydrate from localStorage on first mount
   useEffect(() => {
     const stored = loadConversations();
     if (stored.length > 0) {
@@ -109,7 +108,6 @@ export default function ChatPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Persist
   useEffect(() => {
     if (conversations.length > 0) saveConversations(conversations);
   }, [conversations]);
@@ -129,7 +127,6 @@ export default function ChatPage() {
     [active?.scenario]
   );
 
-  // Auto-scroll to newest message
   useEffect(() => {
     scrollRef.current?.scrollTo({
       top: scrollRef.current.scrollHeight,
@@ -137,7 +134,6 @@ export default function ChatPage() {
     });
   }, [active?.messages.length, loading]);
 
-  // Detect slash commands
   useEffect(() => {
     setShowSlash(input.startsWith("/"));
     setSlashIdx(0);
@@ -268,7 +264,7 @@ export default function ChatPage() {
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
         setSlashIdx((i) => Math.max(0, i - 1));
-      } else if (e.key === "Tab" || (e.key === "Enter" && filteredSlash.length > 0 && input === filteredSlash[slashIdx].cmd === false)) {
+      } else if (e.key === "Tab") {
         e.preventDefault();
         const cmd = filteredSlash[slashIdx];
         setInput(cmd.cmd + (cmd.arg ? " " : ""));
@@ -280,22 +276,21 @@ export default function ChatPage() {
   if (!active) return null;
 
   return (
-    <PageShell className="pb-4 lg:pb-12">
-      <div className="grid lg:grid-cols-[280px_1fr] gap-5 h-[calc(100vh-180px)] min-h-[560px]">
-        {/* Sidebar */}
-        <GlassCard
-          className={`flex flex-col gap-3 overflow-hidden ${showHistory ? "fixed inset-x-3 top-24 bottom-24 z-30 lg:static" : "hidden lg:flex"}`}
-          variant="strong"
+    <PageShell className="!py-6">
+      <div className="grid lg:grid-cols-[260px_1fr] gap-6 h-[calc(100vh-160px)] min-h-[560px]">
+        {/* ========== Sidebar ========== */}
+        <aside
+          className={cn(
+            "flex flex-col gap-5 overflow-hidden",
+            showHistory ? "fixed inset-x-3 top-20 bottom-20 z-30 surface !p-5 lg:static lg:bg-transparent lg:border-0 lg:shadow-none lg:!p-0" : "hidden lg:flex"
+          )}
         >
-          <div className="flex items-center justify-between">
-            <h2 className="font-semibold text-sm flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-brand-500" />
-              Чат
-            </h2>
+          <div className="flex items-center justify-between lg:hidden">
+            <span className="label-eyebrow">Чаты</span>
             <button
-              className="lg:hidden text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
               onClick={() => setShowHistory(false)}
               aria-label="Close"
+              className="text-ink-400 hover:text-ink-700"
             >
               <X className="w-4 h-4" />
             </button>
@@ -307,21 +302,20 @@ export default function ChatPage() {
 
           {/* Scenario */}
           <div>
-            <div className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold px-1 mb-2">
-              Сценарий
-            </div>
-            <div className="grid grid-cols-2 gap-1.5">
+            <span className="label-eyebrow">Сценарий</span>
+            <div className="mt-2 grid grid-cols-2 gap-1">
               {SCENARIOS.map((s) => (
                 <button
                   key={s.id}
                   onClick={() => setScenario(s.id)}
-                  className={`flex items-center gap-1.5 p-2 rounded-lg text-left transition text-xs ${
+                  className={cn(
+                    "flex items-center gap-1.5 p-2 rounded-md text-left text-xs transition border",
                     active.scenario === s.id
-                      ? "bg-neon-gradient text-white shadow-glow"
-                      : "hover:bg-white/60 dark:hover:bg-white/5"
-                  }`}
+                      ? "border-marigold-500 bg-marigold-500/8 text-ink-800 dark:text-paper-50"
+                      : "border-transparent hover:border-ink-900/10 dark:hover:border-white/10"
+                  )}
                 >
-                  <span className="text-base">{s.emoji}</span>
+                  <span aria-hidden>{s.emoji}</span>
                   <span className="font-medium truncate">{s.title}</span>
                 </button>
               ))}
@@ -330,19 +324,18 @@ export default function ChatPage() {
 
           {/* Level */}
           <div>
-            <div className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold px-1 mb-2">
-              Уровень
-            </div>
-            <div className="grid grid-cols-3 gap-1.5">
+            <span className="label-eyebrow">Уровень</span>
+            <div className="mt-2 grid grid-cols-3 gap-1">
               {LEVELS.map((l) => (
                 <button
                   key={l}
                   onClick={() => setLevel(l)}
-                  className={`px-2 py-1.5 rounded-lg text-xs font-bold transition ${
+                  className={cn(
+                    "px-2 py-1.5 rounded-md text-xs font-bold tracking-wider transition border",
                     active.level === l
-                      ? "bg-neon-gradient text-white shadow-glow"
-                      : "bg-white/60 dark:bg-white/5 text-slate-600 dark:text-slate-300"
-                  }`}
+                      ? "border-marigold-500 bg-marigold-500 text-white"
+                      : "border-ink-900/10 dark:border-white/10 hover:border-marigold-500/40"
+                  )}
                 >
                   {l}
                 </button>
@@ -351,11 +344,9 @@ export default function ChatPage() {
           </div>
 
           {/* History */}
-          <div className="flex-1 overflow-y-auto -mx-2 px-2">
-            <div className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold px-1 mb-2 sticky top-0">
-              История
-            </div>
-            <ul className="space-y-1">
+          <div className="flex-1 overflow-y-auto -mx-1 px-1 pt-2 border-t border-ink-900/10 dark:border-white/8">
+            <span className="label-eyebrow">История</span>
+            <ul className="mt-2 space-y-0.5">
               {conversations.map((c) => (
                 <li key={c.id}>
                   <button
@@ -363,13 +354,14 @@ export default function ChatPage() {
                       setActiveId(c.id);
                       setShowHistory(false);
                     }}
-                    className={`w-full flex items-center gap-2 p-2 rounded-lg text-left text-xs transition group ${
+                    className={cn(
+                      "w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-left text-xs transition group",
                       c.id === activeId
-                        ? "bg-white/80 dark:bg-white/10"
-                        : "hover:bg-white/50 dark:hover:bg-white/5"
-                    }`}
+                        ? "bg-paper-100 dark:bg-ink-700 text-ink-800 dark:text-paper-50"
+                        : "hover:bg-paper-100/60 dark:hover:bg-ink-700/60 text-ink-600 dark:text-ink-200"
+                    )}
                   >
-                    <span className="text-base shrink-0">
+                    <span aria-hidden className="shrink-0 text-base">
                       {SCENARIOS.find((s) => s.id === c.scenario)?.emoji ?? "💬"}
                     </span>
                     <span className="flex-1 truncate font-medium">{c.title}</span>
@@ -378,7 +370,7 @@ export default function ChatPage() {
                         e.stopPropagation();
                         deleteConversation(c.id);
                       }}
-                      className="opacity-0 group-hover:opacity-100 text-rose-500 hover:text-rose-600 transition"
+                      className="opacity-0 group-hover:opacity-100 text-ink-400 hover:text-rust transition"
                       aria-label="Delete"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -388,76 +380,87 @@ export default function ChatPage() {
               ))}
             </ul>
           </div>
-        </GlassCard>
+        </aside>
 
-        {/* Chat */}
-        <GlassCard variant="strong" className="flex flex-col p-0 overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-200/40 dark:border-white/5 flex items-center gap-3">
+        {/* ========== Chat surface ========== */}
+        <article className="flex flex-col surface !p-0 overflow-hidden">
+          {/* Header */}
+          <header className="px-5 py-4 border-b border-ink-900/10 dark:border-white/8 flex items-center gap-3">
             <button
               onClick={() => setShowHistory(true)}
-              className="lg:hidden btn-ghost px-2 py-1.5"
+              className="lg:hidden btn-ghost !px-2.5 !py-1.5"
               aria-label="History"
             >
               <History className="w-4 h-4" />
             </button>
-            <span className="text-xl">{activeScenario.emoji}</span>
+            <span className="text-2xl" aria-hidden>{activeScenario.emoji}</span>
             <div className="flex-1 min-w-0">
-              <div className="font-semibold text-sm truncate">{activeScenario.title}</div>
-              <div className="text-xs text-slate-500 truncate">{activeScenario.description}</div>
+              <div className="font-display font-semibold leading-tight truncate">
+                {activeScenario.title}
+              </div>
+              <div className="text-[12px] text-ink-500 dark:text-ink-300 truncate">
+                {activeScenario.description}
+              </div>
             </div>
             <LevelBadge level={active.level} />
-          </div>
+          </header>
 
           {/* Messages */}
-          <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3">
+          <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-4">
             <AnimatePresence initial={false}>
               {active.messages.map((m) => (
                 <motion.div
                   key={m.id}
                   layout
-                  initial={{ opacity: 0, y: 8 }}
+                  initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className={`flex gap-2 ${m.role === "user" ? "justify-end" : "justify-start"}`}
+                  className={`flex gap-3 ${m.role === "user" ? "justify-end" : "justify-start"}`}
                 >
                   {m.role === "ai" && (
-                    <div className="shrink-0 w-7 h-7 rounded-lg bg-neon-gradient flex items-center justify-center text-white shadow-glow">
+                    <div
+                      aria-hidden
+                      className="shrink-0 w-7 h-7 rounded-md bg-marigold-500 text-white flex items-center justify-center"
+                    >
                       <Sparkles className="w-3.5 h-3.5" />
                     </div>
                   )}
-                  <div className="max-w-[85%] sm:max-w-[80%] space-y-2">
+                  <div className="max-w-[88%] sm:max-w-[80%] space-y-2">
                     {m.role === "ai" && m.correction && (
-                      <div className="glass !p-3 text-sm bg-emerald-500/10 dark:bg-emerald-500/10 ring-1 ring-emerald-500/30">
-                        <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold mb-1 text-xs">
+                      <div className="bg-paper-100 dark:bg-ink-700 border-l-2 border-moss rounded-r-md px-3 py-2.5 text-sm">
+                        <div className="flex items-center gap-1.5 text-moss font-semibold mb-1 text-[11px] uppercase tracking-widest">
                           <CheckCircle2 className="w-3.5 h-3.5" /> Правильно
                         </div>
-                        <div className="text-slate-700 dark:text-slate-200">{m.correction}</div>
+                        <div className="font-serif text-ink-900 dark:text-paper-50">
+                          {m.correction}
+                        </div>
                         {m.explanation && (
-                          <div className="mt-2 pt-2 border-t border-emerald-500/20 text-xs text-slate-600 dark:text-slate-300 whitespace-pre-line">
+                          <div className="mt-2 pt-2 border-t border-ink-900/10 dark:border-white/8 text-xs text-ink-500 dark:text-ink-300 whitespace-pre-line">
                             {m.explanation}
                           </div>
                         )}
                       </div>
                     )}
                     <div
-                      className={`relative group px-4 py-2.5 rounded-2xl text-sm ${
+                      className={cn(
+                        "relative group px-3.5 py-2 rounded-md text-sm",
                         m.role === "user"
-                          ? "bg-neon-gradient text-white rounded-tr-sm"
-                          : "glass rounded-tl-sm"
-                      }`}
+                          ? "bg-marigold-500 text-white rounded-tr-sm font-medium"
+                          : "bg-paper-100 dark:bg-ink-700 rounded-tl-sm"
+                      )}
                     >
                       {m.content}
                       {m.role === "ai" && (
-                        <div className="flex items-center gap-1 mt-2 -mb-1">
+                        <div className="flex items-center gap-2 mt-1.5 -mb-0.5">
                           <button
                             onClick={() => speak(m.content)}
-                            className="text-slate-400 hover:text-brand-500 transition"
+                            className="text-ink-400 hover:text-marigold-500 transition"
                             aria-label="Speak"
                           >
                             <Volume2 className="w-3.5 h-3.5" />
                           </button>
                           <button
                             onClick={() => copyText(m.content)}
-                            className="text-slate-400 hover:text-brand-500 transition"
+                            className="text-ink-400 hover:text-marigold-500 transition"
                             aria-label="Copy"
                           >
                             <Copy className="w-3.5 h-3.5" />
@@ -475,30 +478,30 @@ export default function ChatPage() {
 
             {loading && (
               <motion.div
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex items-end gap-2"
+                className="flex items-end gap-3"
               >
-                <div className="shrink-0 w-7 h-7 rounded-lg bg-neon-gradient flex items-center justify-center text-white shadow-glow">
+                <div className="shrink-0 w-7 h-7 rounded-md bg-marigold-500 text-white flex items-center justify-center">
                   <Sparkles className="w-3.5 h-3.5" />
                 </div>
-                <div className="glass px-4 py-3 rounded-2xl rounded-tl-sm">
+                <div className="bg-paper-100 dark:bg-ink-700 px-3.5 py-2.5 rounded-md rounded-tl-sm">
                   <TypingIndicator />
                 </div>
               </motion.div>
             )}
           </div>
 
-          {/* Suggested replies */}
+          {/* Suggestions */}
           {!loading && suggestedReplies.length > 0 && (
-            <div className="px-4 pb-2 pt-1 flex gap-2 overflow-x-auto">
+            <div className="px-4 sm:px-6 py-2 flex gap-2 overflow-x-auto border-t border-ink-900/10 dark:border-white/8">
               {suggestedReplies.map((s) => (
                 <button
                   key={s}
                   onClick={() => send(undefined, s)}
-                  className="shrink-0 chip hover:bg-white/90 dark:hover:bg-white/10 transition cursor-pointer"
+                  className="shrink-0 chip hover:border-marigold-500 hover:text-marigold-500 cursor-pointer transition"
                 >
-                  <Wand2 className="w-3 h-3 text-brand-500" />
+                  <Wand2 className="w-3 h-3" />
                   <span>{s}</span>
                 </button>
               ))}
@@ -508,20 +511,19 @@ export default function ChatPage() {
           {/* Composer */}
           <form
             onSubmit={send}
-            className="relative p-3 sm:p-4 border-t border-slate-200/40 dark:border-white/5 flex items-center gap-2"
+            className="relative px-3 sm:px-4 py-3 border-t border-ink-900/10 dark:border-white/8 flex items-center gap-2"
           >
-            {/* Slash command popup */}
             <AnimatePresence>
               {showSlash && filteredSlash.length > 0 && (
                 <motion.div
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 6 }}
-                  className="absolute bottom-[calc(100%+4px)] left-3 right-3 glass-strong p-2 max-h-60 overflow-y-auto"
+                  className="absolute bottom-[calc(100%+4px)] left-3 right-3 surface !p-2 max-h-60 overflow-y-auto"
                 >
-                  <div className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold px-2 py-1">
+                  <span className="label-eyebrow px-2 py-1 block">
                     Slash-команды
-                  </div>
+                  </span>
                   {filteredSlash.map((c, i) => (
                     <button
                       key={c.cmd}
@@ -532,22 +534,23 @@ export default function ChatPage() {
                         setShowSlash(false);
                         inputRef.current?.focus();
                       }}
-                      className={`w-full flex items-center gap-3 px-2 py-2 rounded-lg text-left text-sm transition ${
+                      className={cn(
+                        "w-full flex items-center gap-3 px-2 py-2 rounded-md text-left text-sm transition",
                         i === slashIdx
-                          ? "bg-neon-gradient text-white"
-                          : "hover:bg-white/60 dark:hover:bg-white/5"
-                      }`}
+                          ? "bg-marigold-500 text-white"
+                          : "hover:bg-paper-100 dark:hover:bg-ink-700"
+                      )}
                     >
                       <code className="font-mono font-semibold text-xs">{c.cmd}</code>
                       <span className="text-xs opacity-80 flex-1 truncate">{c.description}</span>
-                      {c.arg && <span className="text-[10px] opacity-60">{c.arg}</span>}
+                      {c.arg && <span className="text-[10px] opacity-60 font-mono">{c.arg}</span>}
                     </button>
                   ))}
                 </motion.div>
               )}
             </AnimatePresence>
 
-            <Link href="/speaking" className="btn-ghost px-3" title="Speaking mode">
+            <Link href="/speaking" className="btn-ghost !px-2.5 !py-2.5" title="Голосовой режим">
               <Mic className="w-4 h-4" />
             </Link>
             <input
@@ -555,13 +558,13 @@ export default function ChatPage() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKey}
-              placeholder="Schreib auf Deutsch… (или нажми /)"
+              placeholder="Schreib auf Deutsch… (или /)"
               className="input flex-1"
               autoFocus
             />
             <button
               type="button"
-              className="btn-ghost px-3"
+              className="btn-ghost !px-2.5 !py-2.5"
               title="Подсказка"
               onClick={() =>
                 setInput(
@@ -574,14 +577,14 @@ export default function ChatPage() {
             </button>
             <button
               type="submit"
-              className="btn-primary px-4"
+              className="btn-primary !px-3.5 !py-2.5"
               disabled={loading || !input.trim()}
               aria-label="Send"
             >
               <Send className="w-4 h-4" />
             </button>
           </form>
-        </GlassCard>
+        </article>
       </div>
     </PageShell>
   );

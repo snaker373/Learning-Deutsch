@@ -13,12 +13,16 @@ interface Props {
   pause?: number;
 }
 
+/**
+ * Subtle typewriter that swaps a serif word in the headline.
+ * Caret matches body text color, not the accent — keeps it editorial.
+ */
 export function Typewriter({
   words,
   className,
-  typeSpeed = 80,
-  deleteSpeed = 40,
-  pause = 1600
+  typeSpeed = 90,
+  deleteSpeed = 45,
+  pause = 1800
 }: Props) {
   const [idx, setIdx] = useState(0);
   const [text, setText] = useState("");
@@ -49,7 +53,10 @@ export function Typewriter({
   return (
     <span className={className}>
       {text}
-      <span className="inline-block w-[2px] h-[0.9em] align-middle bg-current ml-1 animate-blink-caret" />
+      <span
+        aria-hidden
+        className="inline-block w-[2px] h-[0.85em] align-middle bg-marigold-500 ml-1 animate-blink"
+      />
     </span>
   );
 }
