@@ -174,41 +174,164 @@ export const POS_LABELS: Record<PartOfSpeech, { label: string; emoji: string }> 
 };
 
 export const TOPIC_LABELS: Record<string, { label: string; emoji: string }> = {
-  basics: { label: "Базовое", emoji: "🔤" },
-  family: { label: "Семья", emoji: "👨‍👩‍👧" },
-  people: { label: "Люди", emoji: "🧑" },
-  social: { label: "Общение", emoji: "💬" },
-  food: { label: "Еда", emoji: "🍎" },
-  home: { label: "Дом", emoji: "🏠" },
-  work: { label: "Работа", emoji: "💼" },
-  education: { label: "Образование", emoji: "🎓" },
-  travel: { label: "Путешествия", emoji: "✈️" },
-  transport: { label: "Транспорт", emoji: "🚗" },
-  shopping: { label: "Покупки", emoji: "🛒" },
-  money: { label: "Деньги", emoji: "💰" },
-  time: { label: "Время", emoji: "⏰" },
-  weather: { label: "Погода", emoji: "☁️" },
-  health: { label: "Здоровье", emoji: "🩺" },
-  feeling: { label: "Чувства", emoji: "❤️" },
-  emotion: { label: "Эмоции", emoji: "😊" },
-  color: { label: "Цвета", emoji: "🌈" },
-  qualities: { label: "Качества", emoji: "✨" },
-  movement: { label: "Движение", emoji: "🚶" },
-  sport: { label: "Спорт", emoji: "⚽" },
-  leisure: { label: "Досуг", emoji: "🎭" },
-  daily: { label: "Быт", emoji: "🕐" },
-  general: { label: "Общее", emoji: "📚" },
-  modal: { label: "Модальные", emoji: "🎯" },
-  communication: { label: "Коммуникация", emoji: "🗣" },
-  perception: { label: "Восприятие", emoji: "👀" },
-  mental: { label: "Мышление", emoji: "🧠" },
-  places: { label: "Места", emoji: "📍" },
-  abstract: { label: "Абстрактное", emoji: "💭" },
-  society: { label: "Общество", emoji: "👥" },
-  environment: { label: "Экология", emoji: "🌍" },
-  academic: { label: "Академ.", emoji: "📖" },
-  literary: { label: "Литературное", emoji: "📜" }
+  basics:        { label: "Базовое",       emoji: "🔤" },
+  family:        { label: "Семья",         emoji: "👨‍👩‍👧" },
+  people:        { label: "Люди",          emoji: "🧑" },
+  social:        { label: "Общение",       emoji: "💬" },
+  food:          { label: "Еда",           emoji: "🍎" },
+  home:          { label: "Дом",           emoji: "🏠" },
+  work:          { label: "Работа",        emoji: "💼" },
+  education:     { label: "Образование",   emoji: "🎓" },
+  travel:        { label: "Путешествия",   emoji: "✈️" },
+  transport:     { label: "Транспорт",     emoji: "🚗" },
+  shopping:      { label: "Покупки",       emoji: "🛒" },
+  money:         { label: "Деньги",        emoji: "💰" },
+  time:          { label: "Время",         emoji: "⏰" },
+  numbers:       { label: "Числа",         emoji: "🔢" },
+  weather:       { label: "Погода",        emoji: "☁️" },
+  health:        { label: "Здоровье",      emoji: "🩺" },
+  body:          { label: "Тело",          emoji: "🫀" },
+  clothing:      { label: "Одежда",        emoji: "👕" },
+  feeling:       { label: "Чувства",       emoji: "❤️" },
+  emotion:       { label: "Эмоции",        emoji: "😊" },
+  color:         { label: "Цвета",         emoji: "🌈" },
+  qualities:     { label: "Качества",      emoji: "✨" },
+  movement:      { label: "Движение",      emoji: "🚶" },
+  sport:         { label: "Спорт",         emoji: "⚽" },
+  leisure:       { label: "Досуг",         emoji: "🎭" },
+  daily:         { label: "Быт",           emoji: "🕐" },
+  nature:        { label: "Природа",       emoji: "🌳" },
+  tech:          { label: "Технологии",    emoji: "💻" },
+  general:       { label: "Общее",         emoji: "📚" },
+  modal:         { label: "Модальные",     emoji: "🎯" },
+  communication: { label: "Коммуникация",  emoji: "🗣" },
+  perception:    { label: "Восприятие",    emoji: "👀" },
+  mental:        { label: "Мышление",      emoji: "🧠" },
+  places:        { label: "Места",         emoji: "📍" },
+  abstract:      { label: "Абстрактное",   emoji: "💭" },
+  society:       { label: "Общество",      emoji: "👥" },
+  environment:   { label: "Экология",      emoji: "🌍" },
+  academic:      { label: "Академ.",       emoji: "📖" },
+  literary:      { label: "Литературное",  emoji: "📜" }
 };
+
+/** Top-level groups that bundle related topics into themed collections. */
+export interface TopicGroup {
+  id: string;
+  title: string;
+  description: string;
+  emoji: string;
+  /** Tailwind gradient classes for the group card */
+  gradient: string;
+  topics: string[];
+}
+
+export const TOPIC_GROUPS: TopicGroup[] = [
+  {
+    id: "everyday-life",
+    title: "Повседневная жизнь",
+    description: "Базовые слова, которые пригодятся каждый день",
+    emoji: "🌅",
+    gradient: "from-amber-400 to-rose-500",
+    topics: ["basics", "daily", "time", "numbers", "color", "qualities"]
+  },
+  {
+    id: "people-society",
+    title: "Люди и общение",
+    description: "Семья, друзья, общество",
+    emoji: "👨‍👩‍👧",
+    gradient: "from-rose-400 to-pink-500",
+    topics: ["family", "people", "social", "communication", "society"]
+  },
+  {
+    id: "feelings",
+    title: "Чувства и характер",
+    description: "Эмоции, состояния, личные качества",
+    emoji: "❤️",
+    gradient: "from-pink-500 to-fuchsia-500",
+    topics: ["feeling", "emotion", "perception", "mental"]
+  },
+  {
+    id: "food-drink",
+    title: "Еда и напитки",
+    description: "Продукты, блюда, ресторан",
+    emoji: "🍕",
+    gradient: "from-orange-400 to-amber-500",
+    topics: ["food"]
+  },
+  {
+    id: "home-things",
+    title: "Дом и быт",
+    description: "Жильё, мебель, одежда",
+    emoji: "🏡",
+    gradient: "from-emerald-400 to-teal-500",
+    topics: ["home", "clothing", "shopping"]
+  },
+  {
+    id: "body-health",
+    title: "Тело и здоровье",
+    description: "Анатомия, болезни, врач",
+    emoji: "🩺",
+    gradient: "from-red-400 to-rose-500",
+    topics: ["body", "health"]
+  },
+  {
+    id: "work-money",
+    title: "Работа и деньги",
+    description: "Профессии, бизнес, финансы",
+    emoji: "💼",
+    gradient: "from-slate-500 to-zinc-600",
+    topics: ["work", "money"]
+  },
+  {
+    id: "education",
+    title: "Образование",
+    description: "Школа, университет, наука",
+    emoji: "🎓",
+    gradient: "from-indigo-500 to-violet-500",
+    topics: ["education", "academic"]
+  },
+  {
+    id: "travel-places",
+    title: "Путешествия и места",
+    description: "Транспорт, страны, города",
+    emoji: "✈️",
+    gradient: "from-sky-400 to-blue-500",
+    topics: ["travel", "transport", "places"]
+  },
+  {
+    id: "nature-weather",
+    title: "Природа и погода",
+    description: "Животные, растения, климат",
+    emoji: "🌳",
+    gradient: "from-green-400 to-emerald-500",
+    topics: ["nature", "weather", "environment"]
+  },
+  {
+    id: "leisure-sport",
+    title: "Досуг и спорт",
+    description: "Хобби, развлечения, активности",
+    emoji: "⚽",
+    gradient: "from-cyan-400 to-blue-500",
+    topics: ["leisure", "sport", "movement"]
+  },
+  {
+    id: "tech",
+    title: "Технологии",
+    description: "Интернет, гаджеты, цифровой мир",
+    emoji: "💻",
+    gradient: "from-violet-500 to-purple-600",
+    topics: ["tech"]
+  },
+  {
+    id: "abstract-advanced",
+    title: "Абстрактное и B2-C2",
+    description: "Идеи, академический язык, литературное",
+    emoji: "💭",
+    gradient: "from-fuchsia-500 to-purple-600",
+    topics: ["abstract", "literary", "general", "modal"]
+  }
+];
 
 export function levelToPercentile(level: Level, frequency: number): number {
   // Just a UI helper for the "rarity" mini-bar on cards.

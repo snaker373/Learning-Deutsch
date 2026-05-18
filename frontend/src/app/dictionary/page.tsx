@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useSearchParams, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { GlassCard } from "@/components/glass-card";
 import { PageShell } from "@/components/page-shell";
@@ -13,6 +14,7 @@ import {
   getStats,
   POS_LABELS,
   TOPIC_LABELS,
+  TOPIC_GROUPS,
   type Word,
   type DictStats,
   type PartOfSpeech
@@ -27,7 +29,9 @@ import {
   Filter,
   Sparkles,
   Library,
-  Shuffle
+  Shuffle,
+  LayoutGrid,
+  RotateCw
 } from "lucide-react";
 
 const LEVELS: Level[] = ["A1", "A2", "B1", "B2", "C1", "C2"];
@@ -40,15 +44,25 @@ const POS_LIST: PartOfSpeech[] = [
   "PRON",
   "PREP",
   "CONJ",
-  "INTJ"
+  "INTJ",
+  "PHRASE",
+  "NUM"
 ];
 
 export default function DictionaryPage() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+
+  // Read initial state from URL (?topic=… or ?group=…)
+  const initialTopic = searchParams?.get("topic") ?? "";
+  const initialGroup = searchParams?.get("group") ?? "";
+
   const [query, setQuery] = useState("");
   const [debounced, setDebounced] = useState("");
   const [level, setLevel] = useState<Level | "">("");
   const [pos, setPos] = useState<PartOfSpeech | "">("");
-  const [topic, setTopic] = useState<string>("");
+  const [topic, setTopic] = useState<string>(initialTopic);
+  const [group, setGroup] = useState<string>(initialGroup);
   const [page, setPage] = useState(0);
 
   const [words, setWords] = useState<Word[]>([]);
@@ -59,6 +73,11 @@ export default function DictionaryPage() {
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
   const [showFilters, setShowFilters] = useState(false);
 
+  const activeGroup = useMemo(
+    () => TOPIC_GROUPS.find((g) => g.id === group) ?? null,
+    [group]
+  );
+
   // Debounce search
   useEffect(() => {
     const t = setTimeout(() => setDebounced(query), 300);
@@ -68,24 +87,83 @@ export default function DictionaryPage() {
   // Reset to first page when filters change
   useEffect(() => {
     setPage(0);
-  }, [debounced, level, pos, topic]);
+  }, [debounced, level, pos, topic, group]);
 
-  // Fetch results
+  // Sync URL when topic/group changes
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (topic) params.set("topic", topic);
+    if (group) params.set("group", group);
+    const qsStr = params.toString();
+    router.replace(qsStr ? `/dictionary?${qsStr}` : "/dictionary", { scroll: false });
+  }, [topic, group, router]);
+
+  // Fetch results.
+  // - If a group is active, fetch all topics in that group and merge client-side
+  //   (groups have a small fixed topic list, so this stays cheap).
+  // - Otherwise just call the API once.
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    searchWords({ q: debounced, level, pos, topic, page, size: 30 })
-      .then((res) => {
-        if (cancelled) return;
-        setWords(res.content);
-        setTotal(res.totalElements);
-        setPages(res.totalPages);
-      })
+
+    const runSingle = async () => {
+      const res = await searchWords({
+        q: debounced,
+        level,
+        pos,
+        topic,
+        page,
+        size: 30
+      });
+      if (cancelled) return;
+      setWords(res.content);
+      setTotal(res.totalElements);
+      setPages(res.totalPages);
+    };
+
+    const runGroup = async () => {
+      if (!activeGroup) return runSingle();
+      // Fetch each topic, accumulate
+      const all: Word[] = [];
+      for (const t of activeGroup.topics) {
+        let p = 0;
+        while (true) {
+          const res = await searchWords({
+            q: debounced,
+            level,
+            pos,
+            topic: t,
+            page: p,
+            size: 100
+          });
+          all.push(...res.content);
+          if (cancelled) return;
+          if (p + 1 >= res.totalPages) break;
+          p++;
+        }
+      }
+      if (cancelled) return;
+      // Dedupe by id
+      const seen = new Set<string>();
+      const unique = all.filter((w) =>
+        seen.has(w.id) ? false : (seen.add(w.id), true)
+      );
+      // Sort by frequency
+      unique.sort((a, b) => a.frequency - b.frequency);
+      const size = 30;
+      setWords(unique.slice(page * size, (page + 1) * size));
+      setTotal(unique.length);
+      setPages(Math.max(1, Math.ceil(unique.length / size)));
+    };
+
+    (group ? runGroup() : runSingle())
+      .catch(() => {})
       .finally(() => !cancelled && setLoading(false));
+
     return () => {
       cancelled = true;
     };
-  }, [debounced, level, pos, topic, page]);
+  }, [debounced, level, pos, topic, group, activeGroup, page]);
 
   // Fetch stats once
   useEffect(() => {
@@ -121,19 +199,27 @@ export default function DictionaryPage() {
     setLevel("");
     setPos("");
     setTopic("");
+    setGroup("");
   };
 
   const activeFilterCount = useMemo(
-    () => [level, pos, topic, debounced].filter(Boolean).length,
-    [level, pos, topic, debounced]
+    () =>
+      [level, pos, topic, group, debounced].filter(Boolean).length,
+    [level, pos, topic, group, debounced]
   );
 
-  const topicEntries = Object.entries(TOPIC_LABELS).slice(0, 18);
+  const topicEntries = useMemo(
+    () =>
+      Object.entries(TOPIC_LABELS).sort(([a], [b]) =>
+        a.localeCompare(b, "ru")
+      ),
+    []
+  );
 
   return (
     <PageShell>
       <div className="mb-6 flex items-start justify-between gap-4 flex-wrap">
-        <div>
+        <div className="flex-1 min-w-0">
           <h1 className="text-3xl font-bold tracking-tight flex items-center gap-3">
             <Library className="w-8 h-8 text-brand-500" />
             Словарь
@@ -141,18 +227,60 @@ export default function DictionaryPage() {
           <p className="text-slate-600 dark:text-slate-300 mt-1">
             {stats ? (
               <>
-                <b>{stats.total.toLocaleString()}</b> слов · A1: {stats.A1} · A2: {stats.A2} · B1: {stats.B1} · B2:{" "}
-                {stats.B2} · C1: {stats.C1} · C2: {stats.C2}
+                <b>{stats.total.toLocaleString()}</b> слов · A1: {stats.A1} ·
+                A2: {stats.A2} · B1: {stats.B1} · B2: {stats.B2} · C1:{" "}
+                {stats.C1} · C2: {stats.C2}
               </>
             ) : (
               "Поиск, фильтры по уровню, частям речи и темам."
             )}
           </p>
         </div>
-        <Link href="/vocabulary" className="btn-ghost">
-          <Sparkles className="w-4 h-4" /> Карточки
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/dictionary/topics" className="btn-primary text-sm">
+            <LayoutGrid className="w-4 h-4" /> Темы
+          </Link>
+          <Link href="/vocabulary" className="btn-ghost text-sm">
+            <Sparkles className="w-4 h-4" /> Карточки
+          </Link>
+        </div>
       </div>
+
+      {/* Active group banner */}
+      {activeGroup && (
+        <motion.div
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-4"
+        >
+          <GlassCard className="!p-4 flex items-center gap-3 relative overflow-hidden">
+            <div
+              className={`absolute -inset-1 opacity-15 blur-2xl bg-gradient-to-r ${activeGroup.gradient} pointer-events-none`}
+            />
+            <div
+              className={`relative w-11 h-11 rounded-xl bg-gradient-to-br ${activeGroup.gradient} flex items-center justify-center text-2xl shadow-glow shrink-0`}
+            >
+              {activeGroup.emoji}
+            </div>
+            <div className="relative flex-1 min-w-0">
+              <div className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
+                Группа
+              </div>
+              <div className="font-semibold truncate">{activeGroup.title}</div>
+              <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                {activeGroup.description}
+              </div>
+            </div>
+            <button
+              onClick={() => setGroup("")}
+              className="btn-ghost text-sm shrink-0"
+              aria-label="Clear group"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </GlassCard>
+        </motion.div>
+      )}
 
       {/* Stats grid */}
       {stats && (
@@ -162,7 +290,9 @@ export default function DictionaryPage() {
               key={l}
               onClick={() => setLevel(level === l ? "" : l)}
               className={`glass !p-3 text-center transition ${
-                level === l ? "ring-2 ring-brand-500/50 shadow-glow" : "hover:scale-105"
+                level === l
+                  ? "ring-2 ring-brand-500/50 shadow-glow"
+                  : "hover:scale-105"
               }`}
             >
               <LevelBadge level={l} />
@@ -234,7 +364,9 @@ export default function DictionaryPage() {
                       key={p}
                       onClick={() => setPos(pos === p ? "" : p)}
                       className={`chip cursor-pointer transition ${
-                        pos === p ? "bg-neon-gradient !text-white !border-transparent" : ""
+                        pos === p
+                          ? "bg-neon-gradient !text-white !border-transparent"
+                          : ""
                       }`}
                     >
                       <span>{POS_LABELS[p].emoji}</span>
@@ -244,8 +376,14 @@ export default function DictionaryPage() {
                 </div>
               </div>
               <div>
-                <div className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">
-                  Тема
+                <div className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5 flex items-center justify-between">
+                  <span>Тема</span>
+                  <Link
+                    href="/dictionary/topics"
+                    className="text-brand-500 hover:underline normal-case"
+                  >
+                    Все темы →
+                  </Link>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {topicEntries.map(([key, info]) => (
@@ -270,9 +408,15 @@ export default function DictionaryPage() {
       </GlassCard>
 
       {/* Results header */}
-      <div className="flex items-center justify-between mb-3 px-1">
-        <div className="text-sm text-slate-500">
+      <div className="flex items-center justify-between mb-3 px-1 gap-2 flex-wrap">
+        <div className="text-sm text-slate-500 flex items-center gap-2">
           {loading ? "Ищу…" : `${total.toLocaleString()} ${plural(total)}`}
+          {!loading && total > 0 && (
+            <span className="hidden sm:inline-flex items-center gap-1 text-xs text-slate-400">
+              <RotateCw className="w-3 h-3" />
+              кликни на карточку — увидишь перевод
+            </span>
+          )}
         </div>
         <button
           onClick={() => setPage(Math.floor(Math.random() * Math.max(1, pages)))}
@@ -288,7 +432,7 @@ export default function DictionaryPage() {
       {loading ? (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {Array.from({ length: 9 }).map((_, i) => (
-            <Skeleton key={i} className="h-44 rounded-2xl" />
+            <Skeleton key={i} className="h-56 rounded-2xl" />
           ))}
         </div>
       ) : words.length === 0 ? (
