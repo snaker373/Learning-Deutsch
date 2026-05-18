@@ -1,0 +1,363 @@
+{
+  "code": "ld-dtz-integration",
+  "level": "B1",
+  "title": "Mock-Test DTZ · Leben in Deutschland",
+  "description": "Имитационный экзамен в стиле Deutsch-Test für Zuwanderer (A2/B1). Практические ситуации: ведомства, работа, здоровье, семья. Полностью оригинальный контент.",
+  "style": "dtz-style",
+  "durationMinutes": 145,
+  "passingPercent": 60,
+  "rules": [
+    "Подсказки во время экзамена не показываются.",
+    "Каждая часть имеет свой таймер.",
+    "Вернуться к предыдущей части нельзя.",
+    "AI оценивает письмо и устную речь по критериям A2/B1.",
+    "Уровень результата зависит от набранных процентов: ≥60% = A2, ≥75% = B1."
+  ],
+  "sections": [
+    {
+      "id": "dtz-hoeren",
+      "name": "Hören",
+      "description": "Аудирование: автоответчики, объявления в общественных местах, короткие диалоги.",
+      "durationMinutes": 25,
+      "maxScore": 10,
+      "minScore": 5,
+      "items": [
+        {
+          "id": "dtz-h1-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте сообщение на автоответчике школы.",
+          "audioText": "Hier ist die Grundschule am Park. Liebe Eltern, wegen eines Wasserschadens fällt der Unterricht morgen, Mittwoch, leider aus. Die Notbetreuung ist von acht bis dreizehn Uhr im Hort verfügbar. Bitte melden Sie Ihr Kind bis heute Abend an. Vielen Dank.",
+          "maxPlays": 2,
+          "prompt": "Was ist das Problem in der Schule?",
+          "options": [
+            "Ein Lehrer ist krank.",
+            "Es gibt einen Wasserschaden.",
+            "Die Schule ist umgezogen.",
+            "Es gibt einen Streik."
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "dtz-h1-2",
+          "kind": "MCQ",
+          "sharedContextId": "dtz-h1-1",
+          "prompt": "Wann gibt es eine Notbetreuung?",
+          "options": [
+            "Von 7 bis 12 Uhr",
+            "Von 8 bis 13 Uhr",
+            "Von 9 bis 15 Uhr",
+            "Es gibt keine Notbetreuung."
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "dtz-h2-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте объявление в Bürgeramt.",
+          "audioText": "Liebe Bürgerinnen und Bürger, wegen einer Mitarbeiterversammlung schließt das Bürgeramt heute ausnahmsweise schon um vierzehn Uhr. Termine ab vierzehn Uhr werden auf Donnerstag verschoben — Sie erhalten eine SMS mit der neuen Uhrzeit. Wir bitten um Ihr Verständnis.",
+          "maxPlays": 2,
+          "prompt": "Warum schließt das Amt früher?",
+          "options": [
+            "Wegen eines Feiertags",
+            "Wegen einer Mitarbeiterversammlung",
+            "Wegen einer Renovierung",
+            "Wegen eines Streiks"
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "dtz-h2-2",
+          "kind": "TRUE_FALSE",
+          "sharedContextId": "dtz-h2-1",
+          "prompt": "Termine nach 14 Uhr fallen ohne Ersatz aus.",
+          "options": ["Richtig", "Falsch"],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "dtz-h3-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте телефонный разговор с врачебной практикой.",
+          "audioText": "Praxis Doktor Becker, Schwester Maria. — Guten Tag, hier ist Tariq Khan. Mein Sohn hat seit gestern hohes Fieber, ich brauche bitte heute einen Termin. — Ist das ein Notfall? — Ich denke ja, er ist erst drei Jahre alt. — Dann kommen Sie bitte direkt um halb zwölf in die Sprechstunde, bringen Sie die Krankenversicherungskarte mit.",
+          "maxPlays": 2,
+          "prompt": "Wann soll Herr Khan in die Praxis kommen?",
+          "options": ["Sofort", "Um 11:00", "Um 11:30", "Morgen früh"],
+          "correctIndex": 2,
+          "points": 1
+        },
+        {
+          "id": "dtz-h3-2",
+          "kind": "MCQ",
+          "sharedContextId": "dtz-h3-1",
+          "prompt": "Was muss er mitbringen?",
+          "options": [
+            "Den Pass des Sohnes",
+            "Die Krankenversicherungskarte",
+            "Das Impfheft",
+            "Ein Rezept"
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "dtz-h4-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте сообщение от работодателя.",
+          "audioText": "Hallo Frau Petrova, hier ist Frau Werner aus der Personalabteilung. Wir möchten Sie zu einem zweiten Vorstellungsgespräch einladen. Wäre Mittwoch um vierzehn Uhr für Sie möglich? Bitte bestätigen Sie kurz per E-Mail. Bringen Sie auch Ihre Zeugnisse im Original mit. Vielen Dank.",
+          "maxPlays": 2,
+          "prompt": "Worum geht es in der Nachricht?",
+          "options": [
+            "Eine Absage",
+            "Eine Einladung zum zweiten Gespräch",
+            "Ein neues Stellenangebot",
+            "Eine Vertragsverlängerung"
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "dtz-h4-2",
+          "kind": "MCQ",
+          "sharedContextId": "dtz-h4-1",
+          "prompt": "Was soll Frau Petrova mitbringen?",
+          "options": [
+            "Den Lebenslauf",
+            "Die Zeugnisse im Original",
+            "Eine Bewerbungsmappe",
+            "Den Personalausweis"
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "dtz-h5-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте объявление в супермаркете.",
+          "audioText": "Liebe Kundinnen und Kunden, ein silberner Autoschlüssel wurde an der Kasse gefunden. Der Besitzer kann ihn bitte am Informationsschalter abholen. Außerdem schließt unser Markt heute Abend bereits um zwanzig Uhr.",
+          "maxPlays": 1,
+          "prompt": "Was wird im Supermarkt durchgesagt?",
+          "options": [
+            "Ein Kind wird gesucht.",
+            "Ein Autoschlüssel wurde gefunden.",
+            "Es gibt ein Sonderangebot.",
+            "Der Markt ist morgen geschlossen."
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "dtz-h5-2",
+          "kind": "TRUE_FALSE",
+          "sharedContextId": "dtz-h5-1",
+          "prompt": "Der Markt schließt heute um 22 Uhr.",
+          "options": ["Richtig", "Falsch"],
+          "correctIndex": 1,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "dtz-lesen",
+      "name": "Lesen",
+      "description": "Чтение: формуляры, объявления, письма от ведомств.",
+      "durationMinutes": 45,
+      "maxScore": 14,
+      "minScore": 7,
+      "items": [
+        {
+          "id": "dtz-l1-1",
+          "kind": "MCQ",
+          "instruction": "Прочитайте письмо из Jobcenter.",
+          "context": "Sehr geehrter Herr Yilmaz,\n\nwir bestätigen den Eingang Ihres Antrags vom 5. April. Damit wir Ihren Antrag bearbeiten können, fehlen uns noch folgende Unterlagen:\n\n— Kopie des aktuellen Mietvertrags\n— Letzte drei Kontoauszüge\n— Bescheinigung Ihres Arbeitgebers über das Beschäftigungsverhältnis\n\nBitte reichen Sie die Dokumente bis spätestens 30. April ein. Sollten Sie die Frist nicht einhalten können, melden Sie sich rechtzeitig bei Ihrer Sachbearbeiterin Frau Köhler.\n\nMit freundlichen Grüßen, Jobcenter Mitte",
+          "prompt": "Was muss Herr Yilmaz tun?",
+          "options": [
+            "Einen neuen Antrag stellen",
+            "Drei Dokumente nachreichen",
+            "Persönlich vorbeikommen",
+            "Frau Köhler eine E-Mail schreiben"
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "dtz-l1-2",
+          "kind": "MCQ",
+          "sharedContextId": "dtz-l1-1",
+          "prompt": "Was passiert, wenn er die Frist nicht schafft?",
+          "options": [
+            "Sein Antrag wird automatisch abgelehnt.",
+            "Er soll sich rechtzeitig bei der Sachbearbeiterin melden.",
+            "Er muss eine Strafe zahlen.",
+            "Es gibt keine Konsequenzen."
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "dtz-l1-3",
+          "kind": "TRUE_FALSE",
+          "sharedContextId": "dtz-l1-1",
+          "prompt": "Die Sachbearbeiterin heißt Frau Yilmaz.",
+          "options": ["Richtig", "Falsch"],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "dtz-l2-match",
+          "kind": "MATCH",
+          "instruction": "Шесть человек ищут информацию. Подберите им подходящие объявления.",
+          "matchSources": [
+            "Frau Akhtar braucht eine günstige Kinderbetreuung am Vormittag.",
+            "Herr Petrov sucht einen Integrationskurs am Abend, da er tagsüber arbeitet.",
+            "Familie Singh möchte sich für die Anmeldung einer Wohnung beraten lassen.",
+            "Lisa sucht einen Sportverein für ihre achtjährige Tochter.",
+            "Mehmet braucht Unterstützung beim Übersetzen amtlicher Dokumente.",
+            "Frau Diallo möchte einen Sprachkurs speziell für medizinisches Personal."
+          ],
+          "matchTargets": [
+            "A · Spielkreis 'Sonnenblume': Mo–Fr von 8 bis 12 Uhr, 50 € pro Monat.",
+            "B · Abend-Integrationskurs der VHS: 18:30–21:00, drei Mal pro Woche.",
+            "C · Wohnberatung der Caritas — kostenlose Hilfe bei Mietverträgen und Anmeldung.",
+            "D · Kinder-Karate beim TSV Süd, Gruppen ab 6 Jahren, Mi und Fr Nachmittag.",
+            "E · Übersetzungsdienst für amtliche Urkunden (Geburtsurkunde, Zeugnisse u.a.).",
+            "F · Fachsprachenkurs Pflege & Medizin, B2-Niveau, 12 Wochen."
+          ],
+          "correctMatches": [0, 1, 2, 3, 4, 5],
+          "points": 6
+        },
+        {
+          "id": "dtz-l3-1",
+          "kind": "MCQ",
+          "instruction": "Прочитайте короткое объявление о работе.",
+          "context": "Wir suchen ab sofort eine Reinigungskraft (m/w/d) in Teilzeit für unser Bürogebäude in Berlin-Mitte. Arbeitszeit: Montag bis Freitag, 16:00 bis 19:00 Uhr. Stundenlohn 14 €. Deutschkenntnisse mindestens A2. Erfahrung von Vorteil, aber nicht zwingend. Bewerbung per E-Mail an personal@beispielfirma.de. Wir freuen uns auf Sie!",
+          "prompt": "Wie lang ist der Arbeitstag?",
+          "options": ["2 Stunden", "3 Stunden", "4 Stunden", "8 Stunden"],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "dtz-l3-2",
+          "kind": "MCQ",
+          "sharedContextId": "dtz-l3-1",
+          "prompt": "Welche Voraussetzung wird verlangt?",
+          "options": [
+            "Mindestens 5 Jahre Berufserfahrung",
+            "Deutschkenntnisse mindestens A2",
+            "Ein Führerschein",
+            "Eine abgeschlossene Ausbildung"
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "dtz-l3-3",
+          "kind": "TRUE_FALSE",
+          "sharedContextId": "dtz-l3-1",
+          "prompt": "Berufserfahrung ist Pflicht.",
+          "options": ["Richtig", "Falsch"],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "dtz-l4-1",
+          "kind": "MCQ",
+          "instruction": "Прочитайте объявление в подъезде.",
+          "context": "Liebe Mitbewohner,\n\nam Samstag, dem 18. Mai, von 9 bis 13 Uhr findet im Innenhof eine Hofreinigung statt. Wir bitten alle Mieter um Mithilfe — wer kann, bringt bitte einen Besen oder Eimer mit. Für Getränke und kleine Snacks ist gesorgt. Wer nicht kommen kann, muss nichts bezahlen — die Hilfe ist freiwillig.\n\nMit freundlichem Gruß, die Hausverwaltung",
+          "prompt": "Welche Aussage ist richtig?",
+          "options": [
+            "Die Reinigung ist Pflicht für alle Mieter.",
+            "Wer nicht hilft, muss eine Gebühr zahlen.",
+            "Die Teilnahme ist freiwillig.",
+            "Mieter müssen eigene Getränke mitbringen."
+          ],
+          "correctIndex": 2,
+          "points": 1
+        },
+        {
+          "id": "dtz-l5-cloze1",
+          "kind": "CLOZE",
+          "instruction": "Заполните пропуск.",
+          "prompt": "Ich melde meine Tochter ___ Schule an. (definites Artikel im Akkusativ — 'an die …')",
+          "acceptableAnswers": ["der", "die"],
+          "points": 1
+        },
+        {
+          "id": "dtz-l5-cloze2",
+          "kind": "CLOZE",
+          "instruction": "Вставьте союз.",
+          "prompt": "Ich kann morgen nicht kommen, ___ ich einen Termin beim Arzt habe.",
+          "acceptableAnswers": ["weil", "da"],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "dtz-schreiben",
+      "name": "Schreiben",
+      "description": "Письмо: ответ ведомству или работодателю.",
+      "durationMinutes": 30,
+      "maxScore": 12,
+      "minScore": 6,
+      "items": [
+        {
+          "id": "dtz-s1",
+          "kind": "WRITING",
+          "instruction": "Напишите полуформальное / формальное письмо. Минимум 80 слов. Используйте подходящий регистр и раскройте все четыре пункта.",
+          "prompt": "Sie haben einen Brief von der Hausverwaltung erhalten: In Ihrer Wohnung wird am Donnerstag von 9 bis 13 Uhr ein Heizungstechniker ein neues Thermostat einbauen. An diesem Tag müssen Sie aber zur Arbeit. Schreiben Sie eine E-Mail an die Hausverwaltung.\n\n• Bedanken Sie sich für die Information.\n• Erklären Sie, dass Sie am Donnerstag arbeiten müssen.\n• Schlagen Sie einen anderen Termin vor (Tag und Uhrzeit).\n• Fragen Sie, ob Sie einen Schlüssel bei einem Nachbarn hinterlegen können.",
+          "minWords": 80,
+          "maxWords": 180,
+          "rubric": [
+            "Все четыре пункта раскрыты",
+            "Подходящее обращение и прощание (Sehr geehrte … / Mit freundlichen Grüßen)",
+            "Грамматика B1: придаточные с weil/dass, Modalverben, Konjunktiv II höflich",
+            "Лексика по теме жилья и ведомственной переписки",
+            "Связность (außerdem, deshalb, falls)"
+          ],
+          "points": 12
+        }
+      ]
+    },
+    {
+      "id": "dtz-sprechen",
+      "name": "Sprechen",
+      "description": "Устная часть: представление + описание ситуации + выбор варианта.",
+      "durationMinutes": 8,
+      "maxScore": 10,
+      "minScore": 5,
+      "items": [
+        {
+          "id": "dtz-sp1",
+          "kind": "SPEAKING",
+          "instruction": "Часть 1 — Представление. Говорите минимум 60 секунд. Запись будет распознана и оценена AI.",
+          "prompt": "Stellen Sie sich vor:\n\n• Name und Herkunftsland\n• Wie lange leben Sie schon in Deutschland?\n• Familie und Wohnsituation\n• Beruf oder Tätigkeit\n• Warum lernen Sie Deutsch?",
+          "speakingSeconds": 90,
+          "rubric": [
+            "Все пять подпунктов раскрыты",
+            "Связная речь без долгих пауз",
+            "Базовая B1-грамматика (Perfekt, придаточные, Modalverben)",
+            "Достаточный словарный запас по теме биографии"
+          ],
+          "points": 5
+        },
+        {
+          "id": "dtz-sp2",
+          "kind": "SPEAKING",
+          "instruction": "Часть 2 — Принятие решения / планирование. Говорите минимум 90 секунд.",
+          "prompt": "Sie und ein Kollege möchten zusammen einen Deutschkurs machen, um sich auf B2 vorzubereiten. Sprechen Sie über folgende Punkte und einigen Sie sich auf einen Vorschlag:\n\n• Format: Präsenzkurs an der VHS oder Online-Kurs?\n• Zeit: Abendkurs zweimal pro Woche oder Intensivkurs am Wochenende?\n• Dauer: 3 Monate oder 6 Monate?\n• Preisrahmen, der für beide passt\n• Begründen Sie Ihre Empfehlung am Ende.",
+          "speakingSeconds": 120,
+          "rubric": [
+            "Раскрыты все четыре аспекта решения",
+            "Аргументация с примерами и сравнениями (lieber, besser, weil)",
+            "Уверенное использование B1-конструкций (Konjunktiv II höflich, würden + Infinitiv)",
+            "Чёткое финальное предложение",
+            "Связность речи и переходы"
+          ],
+          "points": 5
+        }
+      ]
+    }
+  ]
+}

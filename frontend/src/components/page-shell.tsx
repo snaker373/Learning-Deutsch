@@ -11,7 +11,14 @@ export function PageShell({
   return (
     <div className="min-h-screen">
       <Navbar />
-      <main className={cn("max-w-7xl mx-auto px-4 py-8", className)}>{children}</main>
+      <main
+        className={cn(
+          "max-w-7xl mx-auto px-4 sm:px-6 py-8 lg:py-12 pb-28 lg:pb-16",
+          className
+        )}
+      >
+        {children}
+      </main>
     </div>
   );
 }

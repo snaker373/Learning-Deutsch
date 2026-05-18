@@ -1,0 +1,290 @@
+{
+  "code": "ld-a2-everyday",
+  "level": "A2",
+  "title": "Mock-Test A2 · Alltag",
+  "description": "Имитационный экзамен уровня A2 по структуре telc Deutsch A2 / DTZ. Полностью оригинальный контент.",
+  "style": "telc-style",
+  "durationMinutes": 70,
+  "passingPercent": 60,
+  "rules": [
+    "Подсказки во время экзамена не показываются.",
+    "Время каждой части ограничено — таймер не остановить.",
+    "Вернуться к предыдущей части нельзя.",
+    "AI оценит ваши тексты и устную речь по критериям."
+  ],
+  "sections": [
+    {
+      "id": "a2-lesen",
+      "name": "Lesen",
+      "description": "Чтение: объявления, короткие тексты, понимание деталей.",
+      "durationMinutes": 25,
+      "maxScore": 12,
+      "minScore": 5,
+      "items": [
+        {
+          "id": "a2-l1-1",
+          "kind": "MCQ",
+          "instruction": "Прочитайте объявление и выберите правильный ответ.",
+          "context": "WG-Zimmer in Berlin-Neukölln frei ab 1. März. 18 m², möbliert, mit Internet. Miete 420 € warm. Kaution 800 €. Wir sind drei Studenten, alle ruhig und sauber. Haustiere leider nicht erlaubt. Bei Interesse bitte E-Mail an wohnen@beispiel.de schreiben.",
+          "prompt": "Wann ist das Zimmer frei?",
+          "options": ["Sofort", "Ab 1. Februar", "Ab 1. März", "Ab 1. April"],
+          "correctIndex": 2,
+          "points": 1
+        },
+        {
+          "id": "a2-l1-2",
+          "kind": "MCQ",
+          "sharedContextId": "a2-l1-1",
+          "instruction": "Прочитайте то же объявление.",
+          "prompt": "Was ist im Zimmer enthalten?",
+          "options": [
+            "Frühstück und Reinigung",
+            "Möbel und Internet",
+            "Garten und Garage",
+            "Haustier-Pflege"
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "a2-l1-3",
+          "kind": "TRUE_FALSE",
+          "sharedContextId": "a2-l1-1",
+          "instruction": "Richtig oder falsch?",
+          "prompt": "Man darf eine Katze mitbringen.",
+          "options": ["Richtig", "Falsch"],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "a2-l2-1",
+          "kind": "MCQ",
+          "instruction": "Lesen Sie die Notiz Ihrer Mitbewohnerin.",
+          "context": "Hallo Anna,\n\nich komme heute später nach Hause, weil ich noch zum Arzt muss. Im Kühlschrank ist Suppe von gestern — du kannst sie warm machen. Wenn der Paketbote kommt, nimm bitte das Paket für mich an. Ich bringe später Brot mit.\n\nBis bald, Lena",
+          "prompt": "Warum kommt Lena später?",
+          "options": [
+            "Sie geht einkaufen.",
+            "Sie hat einen Arzttermin.",
+            "Sie trifft Freunde.",
+            "Sie arbeitet länger."
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "a2-l2-2",
+          "kind": "MCQ",
+          "sharedContextId": "a2-l2-1",
+          "instruction": "Дополнительный вопрос к той же записке.",
+          "prompt": "Was soll Anna tun, wenn der Paketbote kommt?",
+          "options": [
+            "Das Paket zur Post bringen",
+            "Lena anrufen",
+            "Das Paket annehmen",
+            "Den Paketboten wegschicken"
+          ],
+          "correctIndex": 2,
+          "points": 1
+        },
+        {
+          "id": "a2-l3-match",
+          "kind": "MATCH",
+          "instruction": "Соедините людей с подходящими объявлениями. Каждое объявление можно использовать один раз.",
+          "matchSources": [
+            "Tom sucht einen günstigen Sprachkurs am Abend.",
+            "Maria möchte am Wochenende einen Ausflug machen.",
+            "Paul braucht einen Termin beim Zahnarzt diese Woche.",
+            "Elena sucht ein gebrauchtes Fahrrad."
+          ],
+          "matchTargets": [
+            "A · Zahnarztpraxis Dr. Weber: Termine kurzfristig nach Anruf möglich.",
+            "B · Tagesfahrt nach Potsdam: Samstag, Abfahrt 9 Uhr, 25 €.",
+            "C · Deutsch-Abendkurs ab 19 Uhr, 2× pro Woche, nur 8 € pro Stunde.",
+            "D · Verkaufe Damenrad, gut erhalten, 60 €. Selbstabholung."
+          ],
+          "correctMatches": [2, 1, 0, 3],
+          "points": 4
+        },
+        {
+          "id": "a2-l4-cloze1",
+          "kind": "CLOZE",
+          "instruction": "Дополните предложение одним словом.",
+          "prompt": "Ich gehe heute ___ die Schule.",
+          "acceptableAnswers": ["in"],
+          "points": 1
+        },
+        {
+          "id": "a2-l4-cloze2",
+          "kind": "CLOZE",
+          "instruction": "Заполните пропуск.",
+          "prompt": "Wir treffen ___ um 18 Uhr im Café.",
+          "acceptableAnswers": ["uns"],
+          "points": 1
+        },
+        {
+          "id": "a2-l4-cloze3",
+          "kind": "CLOZE",
+          "instruction": "Заполните пропуск артиклем.",
+          "prompt": "Das ist ___ Buch von meiner Schwester. (das/der/die)",
+          "acceptableAnswers": ["das"],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "a2-hoeren",
+      "name": "Hören",
+      "description": "Аудирование: объявления, короткие диалоги. Запись проигрывается через синтез речи.",
+      "durationMinutes": 20,
+      "maxScore": 8,
+      "minScore": 4,
+      "items": [
+        {
+          "id": "a2-h1-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте объявление на вокзале.",
+          "audioText": "Achtung an Gleis sieben. Der Intercity nach München, planmäßige Abfahrt 14 Uhr 30, hat heute etwa zwanzig Minuten Verspätung. Wir bitten um Ihr Verständnis.",
+          "maxPlays": 2,
+          "prompt": "Was wird durchgesagt?",
+          "options": [
+            "Der Zug nach München fährt pünktlich.",
+            "Der Zug nach München hat 20 Minuten Verspätung.",
+            "Der Zug nach München fährt nicht.",
+            "Der Zug fährt von einem anderen Gleis."
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "a2-h2-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте короткий разговор в магазине.",
+          "audioText": "Verkäuferin: Guten Tag, kann ich Ihnen helfen? — Kunde: Ja, ich suche einen warmen Pullover in Größe medium, am liebsten in Blau oder Grau. — Verkäuferin: Da hinten links bei den Pullovern haben wir verschiedene Modelle in Ihrer Größe.",
+          "maxPlays": 2,
+          "prompt": "Was sucht der Kunde?",
+          "options": [
+            "Eine Hose in Schwarz",
+            "Einen warmen Pullover",
+            "Ein Hemd in Größe L",
+            "Einen Mantel"
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "a2-h2-2",
+          "kind": "MCQ",
+          "sharedContextId": "a2-h2-1",
+          "instruction": "Тот же разговор.",
+          "prompt": "Welche Größe braucht er?",
+          "options": ["Small", "Medium", "Large", "Extra Large"],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "a2-h3-1",
+          "kind": "TRUE_FALSE",
+          "instruction": "Прослушайте сообщение на автоответчике.",
+          "audioText": "Hallo Tom, hier ist Sara. Wir treffen uns morgen nicht um sechs, sondern erst um sieben Uhr vor dem Kino. Der Film beginnt um halb acht. Bis morgen, tschüss!",
+          "maxPlays": 2,
+          "prompt": "Sara und Tom treffen sich um sechs Uhr.",
+          "options": ["Richtig", "Falsch"],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "a2-h3-2",
+          "kind": "MCQ",
+          "sharedContextId": "a2-h3-1",
+          "instruction": "То же сообщение.",
+          "prompt": "Wann beginnt der Film?",
+          "options": ["Um sechs Uhr", "Um halb sieben", "Um sieben Uhr", "Um halb acht"],
+          "correctIndex": 3,
+          "points": 1
+        },
+        {
+          "id": "a2-h4-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте прогноз погоды.",
+          "audioText": "Und nun das Wetter für morgen. Im Norden Deutschlands wird es regnen, mit Temperaturen um zehn Grad. Im Süden bleibt es trocken und sonnig, dort sind bis zu achtzehn Grad möglich. Ein guter Tag für einen Spaziergang in Bayern!",
+          "maxPlays": 2,
+          "prompt": "Wie wird das Wetter im Süden?",
+          "options": ["Regnerisch und kalt", "Sonnig und warm", "Stürmisch", "Neblig"],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "a2-h5-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте разговор по телефону.",
+          "audioText": "Praxis Doktor Meier, mein Name ist Schmidt. — Guten Tag, ich hätte gern einen Termin, ich habe seit drei Tagen Halsschmerzen. — Können Sie morgen um halb elf? — Ja, das passt mir sehr gut. — Gut, dann bis morgen. Auf Wiedersehen.",
+          "maxPlays": 2,
+          "prompt": "Wann hat der Patient den Termin?",
+          "options": ["Heute um 10:30", "Morgen um 10:30", "Morgen um 11:00", "Übermorgen um 10:30"],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "a2-h5-2",
+          "kind": "MCQ",
+          "sharedContextId": "a2-h5-1",
+          "instruction": "Тот же разговор.",
+          "prompt": "Was ist das Problem?",
+          "options": ["Kopfschmerzen", "Bauchschmerzen", "Halsschmerzen", "Rückenschmerzen"],
+          "correctIndex": 2,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "a2-schreiben",
+      "name": "Schreiben",
+      "description": "Письмо: одно короткое сообщение по типичной бытовой ситуации.",
+      "durationMinutes": 20,
+      "maxScore": 12,
+      "minScore": 6,
+      "items": [
+        {
+          "id": "a2-s1",
+          "kind": "WRITING",
+          "instruction": "Напишите неформальное сообщение другу. Минимум 40 слов. Раскройте все четыре пункта.",
+          "prompt": "Schreiben Sie eine kurze E-Mail an Ihren Freund Markus. Sie waren am Wochenende bei einem Konzert.\n\n• Erzählen Sie, welches Konzert Sie besucht haben.\n• Beschreiben Sie, mit wem Sie dort waren.\n• Sagen Sie, wie Ihnen das Konzert gefallen hat.\n• Schlagen Sie vor, das nächste Mal zusammen zu gehen.",
+          "minWords": 40,
+          "maxWords": 100,
+          "rubric": [
+            "Все четыре пункта раскрыты",
+            "Подходящее обращение и прощание",
+            "Грамматика A2-уровня (Präsens, Perfekt, простые подчинительные предложения)",
+            "Лексика по теме досуга",
+            "Связность и логичность"
+          ],
+          "points": 12
+        }
+      ]
+    },
+    {
+      "id": "a2-sprechen",
+      "name": "Sprechen",
+      "description": "Устная часть: представление и описание темы. AI оценивает речь после Speech-to-Text.",
+      "durationMinutes": 5,
+      "maxScore": 8,
+      "minScore": 4,
+      "items": [
+        {
+          "id": "a2-sp1",
+          "kind": "SPEAKING",
+          "instruction": "Расскажите о себе на немецком — минимум 30 секунд. Запись будет распознана и оценена AI.",
+          "prompt": "Stellen Sie sich vor: Wie heißen Sie, woher kommen Sie, wo wohnen Sie, was machen Sie beruflich oder studieren Sie, und was sind Ihre Hobbys? Sprechen Sie mindestens 30 Sekunden.",
+          "speakingSeconds": 60,
+          "rubric": [
+            "Имя, происхождение, место жительства",
+            "Профессия или учёба",
+            "Минимум одно хобби с примером",
+            "Базовая грамматика A2 (sein/haben, спряжение в Präsens)"
+          ],
+          "points": 8
+        }
+      ]
+    }
+  ]
+}
