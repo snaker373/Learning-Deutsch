@@ -1,0 +1,349 @@
+{
+  "code": "ld-b1-zertifikat",
+  "level": "B1",
+  "title": "Mock-Test B1 · Zertifikat Deutsch",
+  "description": "Имитационный экзамен уровня B1 по структуре telc Deutsch B1 / Zertifikat Deutsch. Полностью оригинальный контент.",
+  "style": "telc-style",
+  "durationMinutes": 145,
+  "passingPercent": 60,
+  "rules": [
+    "Подсказки во время экзамена не показываются.",
+    "Каждая часть имеет свой таймер — он не останавливается.",
+    "Вернуться к предыдущей части нельзя.",
+    "AI оценивает письменные и устные ответы по рубрикам B1."
+  ],
+  "sections": [
+    {
+      "id": "b1-lesen",
+      "name": "Lesen",
+      "description": "Чтение: глобальное и детальное понимание, объявления, статья.",
+      "durationMinutes": 45,
+      "maxScore": 15,
+      "minScore": 8,
+      "items": [
+        {
+          "id": "b1-l1-1",
+          "kind": "MCQ",
+          "instruction": "Прочитайте статью из городской газеты и выберите верный ответ.",
+          "context": "Mehr Fahrräder als Autos in der Innenstadt\n\nIn den letzten fünf Jahren hat sich der Verkehr in der Innenstadt von Münster stark verändert. Eine neue Studie der Universität zeigt: Zwischen acht und neun Uhr morgens fahren heute mehr Menschen mit dem Fahrrad zur Arbeit als mit dem Auto. Besonders junge Erwachsene unter 35 wählen das Rad. Sie nennen drei Gründe: Es ist günstiger, schneller in der Stadt und besser für die Gesundheit. Die Stadtverwaltung plant deshalb, in den nächsten zwei Jahren weitere 20 Kilometer Fahrradwege zu bauen. Kritiker meinen aber, dass dann zu wenig Platz für Autofahrer und Lieferverkehr bleibt.",
+          "prompt": "Was ist das Hauptthema des Artikels?",
+          "options": [
+            "Münster baut neue Autostraßen.",
+            "In Münster fahren morgens mehr Leute Rad als Auto.",
+            "Studenten kaufen weniger Autos als früher.",
+            "Lieferdienste haben Probleme in der Innenstadt."
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b1-l1-2",
+          "kind": "MCQ",
+          "sharedContextId": "b1-l1-1",
+          "prompt": "Welcher Grund für das Fahrrad wird NICHT genannt?",
+          "options": ["Es ist billiger.", "Es ist umweltfreundlicher.", "Es ist gesünder.", "Es ist schneller."],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b1-l1-3",
+          "kind": "TRUE_FALSE",
+          "sharedContextId": "b1-l1-1",
+          "prompt": "Die Stadt will keine neuen Fahrradwege bauen.",
+          "options": ["Richtig", "Falsch"],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b1-l1-4",
+          "kind": "MCQ",
+          "sharedContextId": "b1-l1-1",
+          "prompt": "Was sagen die Kritiker?",
+          "options": [
+            "Die Studie ist nicht korrekt.",
+            "Es bleibt zu wenig Platz für Autos und Lieferverkehr.",
+            "Fahrradwege sind zu teuer.",
+            "Junge Leute sollten Auto fahren lernen."
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b1-l2-match",
+          "kind": "MATCH",
+          "instruction": "Шесть человек ищут курсы. Подберите каждому подходящее объявление.",
+          "matchSources": [
+            "Frau Becker möchte abends nach der Arbeit ihr Englisch verbessern.",
+            "Herr Tran sucht einen Online-Kurs für Programmieren am Wochenende.",
+            "Lisa möchte fotografieren lernen — kostenlos, weil sie Studentin ist.",
+            "Markus will einen Kochkurs für italienische Küche machen.",
+            "Olga sucht einen schnellen Vorbereitungskurs für die B2-Prüfung.",
+            "Yusuf möchte einen Kurs für Bewerbungsschreiben."
+          ],
+          "matchTargets": [
+            "A · Online-Wochenende: Einführung in Python, Samstag–Sonntag, 199 €.",
+            "B · Foto-Workshop für Studierende der Uni — Teilnahme gratis mit Studi-Ausweis.",
+            "C · Italienisch kochen lernen: 6 Termine, jeden Mittwochabend, 150 €.",
+            "D · Englisch-Aufbaukurs für Berufstätige, Mo + Mi 19–20:30 Uhr.",
+            "E · Intensivkurs B2 in 4 Wochen — 80 Unterrichtseinheiten, ab nächstem Monat.",
+            "F · Bewerbungstraining: Anschreiben & Lebenslauf optimieren, ein Tag, 90 €."
+          ],
+          "correctMatches": [3, 0, 1, 2, 4, 5],
+          "points": 6
+        },
+        {
+          "id": "b1-l3-1",
+          "kind": "MCQ",
+          "instruction": "Прочитайте письмо и ответьте на вопросы.",
+          "context": "Liebe Frau Hoffmann,\n\nvielen Dank für Ihre Anfrage vom 12. Mai. Leider können wir Ihnen das Hotelzimmer für die Nacht vom 20. auf den 21. Juni nicht mehr anbieten, weil zu diesem Termin eine Messe in der Stadt stattfindet und alle Zimmer bereits ausgebucht sind. Wir hätten aber für die Nacht zuvor (19. auf 20. Juni) noch ein Doppelzimmer mit Frühstück frei. Der Preis liegt bei 119 € pro Nacht. Falls Sie Interesse haben, geben Sie uns bitte bis Freitag Bescheid, dann reservieren wir das Zimmer verbindlich für Sie.\n\nMit freundlichen Grüßen, Hotel Linde",
+          "prompt": "Warum ist das gewünschte Zimmer nicht verfügbar?",
+          "options": [
+            "Das Hotel ist geschlossen.",
+            "Wegen einer Messe sind alle Zimmer belegt.",
+            "Das Zimmer wird renoviert.",
+            "Frau Hoffmann hat zu spät geschrieben."
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b1-l3-2",
+          "kind": "MCQ",
+          "sharedContextId": "b1-l3-1",
+          "prompt": "Welche Alternative wird vorgeschlagen?",
+          "options": [
+            "Ein Einzelzimmer für eine Nacht früher",
+            "Ein Doppelzimmer mit Frühstück, eine Nacht früher, für 119 €",
+            "Ein Zimmer in einem anderen Hotel",
+            "Eine Nacht später, dafür günstiger"
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b1-l3-3",
+          "kind": "MCQ",
+          "sharedContextId": "b1-l3-1",
+          "prompt": "Bis wann muss Frau Hoffmann antworten?",
+          "options": ["Bis Mittwoch", "Bis Donnerstag", "Bis Freitag", "Bis nächste Woche"],
+          "correctIndex": 2,
+          "points": 1
+        },
+        {
+          "id": "b1-l4-cloze1",
+          "kind": "CLOZE",
+          "instruction": "Заполните пропуск нужной формой.",
+          "prompt": "Wenn ich mehr Zeit ___ (haben, Konjunktiv II), würde ich öfter Sport machen.",
+          "acceptableAnswers": ["hätte"],
+          "points": 1
+        },
+        {
+          "id": "b1-l4-cloze2",
+          "kind": "CLOZE",
+          "instruction": "Вставьте союз.",
+          "prompt": "Ich kann nicht kommen, ___ ich krank bin.",
+          "acceptableAnswers": ["weil", "da"],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "b1-hoeren",
+      "name": "Hören",
+      "description": "Аудирование: объявления, диалоги, короткое интервью.",
+      "durationMinutes": 30,
+      "maxScore": 10,
+      "minScore": 5,
+      "items": [
+        {
+          "id": "b1-h1-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте объявление в супермаркете.",
+          "audioText": "Liebe Kundinnen und Kunden, an unserer Käsetheke gibt es heute ein Sonderangebot: Italienischer Parmesan, ein Kilo nur sieben Euro neunzig. Außerdem schließen wir heute ausnahmsweise schon um neunzehn Uhr. Wir wünschen Ihnen einen schönen Einkauf.",
+          "maxPlays": 1,
+          "prompt": "Was ist heute besonders im Supermarkt?",
+          "options": [
+            "Es gibt einen kostenlosen Lieferservice.",
+            "Parmesan ist im Angebot und der Markt schließt früher.",
+            "Alle Käsesorten sind reduziert.",
+            "Der Markt hat länger geöffnet."
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b1-h2-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте интервью на радио.",
+          "audioText": "Moderatorin: Frau Schulz, Sie arbeiten seit zehn Jahren als Lehrerin. Was hat sich in der Schule am meisten verändert? — Frau Schulz: Auf jeden Fall die Digitalisierung. Früher haben wir mit Buch und Tafel gearbeitet, heute nutzen die Schüler Tablets im Unterricht. Das ist anders, aber nicht automatisch besser. Manchmal sind die Kinder durch ihre Geräte einfach abgelenkt.",
+          "maxPlays": 2,
+          "prompt": "Was ist die Hauptmeinung von Frau Schulz?",
+          "options": [
+            "Tablets sind immer besser als Bücher.",
+            "Bücher sind moderner als Tablets.",
+            "Die Digitalisierung hat den Unterricht verändert, aber nicht nur positiv.",
+            "Schüler arbeiten heute weniger als früher."
+          ],
+          "correctIndex": 2,
+          "points": 1
+        },
+        {
+          "id": "b1-h2-2",
+          "kind": "TRUE_FALSE",
+          "sharedContextId": "b1-h2-1",
+          "prompt": "Frau Schulz unterrichtet seit weniger als fünf Jahren.",
+          "options": ["Richtig", "Falsch"],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b1-h3-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте сообщение на автоответчике.",
+          "audioText": "Hallo, hier ist Praxis Doktor Lange. Frau Petrov, leider muss ich Ihren Termin am Donnerstag um vierzehn Uhr verschieben, weil ein Notfall dazwischengekommen ist. Ich kann Ihnen einen neuen Termin am Freitag um halb zehn oder am Montag um sechzehn Uhr anbieten. Bitte rufen Sie zurück. Vielen Dank.",
+          "maxPlays": 2,
+          "prompt": "Warum wird der Termin verschoben?",
+          "options": [
+            "Frau Petrov ist krank.",
+            "Es gibt einen medizinischen Notfall.",
+            "Doktor Lange ist im Urlaub.",
+            "Die Praxis ist geschlossen."
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b1-h3-2",
+          "kind": "MCQ",
+          "sharedContextId": "b1-h3-1",
+          "prompt": "Welche neuen Termine werden angeboten?",
+          "options": [
+            "Donnerstag 14:00 oder Freitag 09:30",
+            "Freitag 09:30 oder Montag 16:00",
+            "Montag 09:30 oder Dienstag 14:00",
+            "Freitag 16:00 oder Montag 09:30"
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b1-h4-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте разговор двух коллег.",
+          "audioText": "Tim: Hast du schon vom neuen Projekt gehört? — Maja: Du meinst die Kooperation mit der Firma in Hamburg? Ja, ich finde es spannend, aber ich habe Sorge wegen der vielen Reisen. — Tim: Verstehe ich. Ich glaube, dass wir die meisten Treffen online machen können. — Maja: Hoffentlich. Ich habe nämlich kleine Kinder zu Hause.",
+          "maxPlays": 2,
+          "prompt": "Was ist Majas Hauptsorge?",
+          "options": [
+            "Das Projekt ist zu schwierig.",
+            "Sie hat zu wenig Erfahrung.",
+            "Viele Reisen wären wegen ihrer Kinder schwierig.",
+            "Ihre Kollegen sprechen kein Englisch."
+          ],
+          "correctIndex": 2,
+          "points": 1
+        },
+        {
+          "id": "b1-h4-2",
+          "kind": "MCQ",
+          "sharedContextId": "b1-h4-1",
+          "prompt": "Was schlägt Tim vor?",
+          "options": [
+            "Das Projekt abzulehnen",
+            "Mehr Mitarbeiter einzustellen",
+            "Treffen online statt in Hamburg",
+            "Maja soll im Homeoffice bleiben"
+          ],
+          "correctIndex": 2,
+          "points": 1
+        },
+        {
+          "id": "b1-h5-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте короткий новостной сюжет.",
+          "audioText": "Nach starken Regenfällen in Süddeutschland sind heute mehrere Straßen gesperrt. Die Bahn meldet außerdem Verspätungen auf der Strecke zwischen Stuttgart und München. Das Wetter soll sich am Wochenende beruhigen, ab Sonntag ist mit Sonnenschein zu rechnen.",
+          "maxPlays": 1,
+          "prompt": "Was wird im Bericht NICHT erwähnt?",
+          "options": [
+            "Gesperrte Straßen",
+            "Verspätungen bei der Bahn",
+            "Schäden an Häusern",
+            "Sonniges Wetter am Sonntag"
+          ],
+          "correctIndex": 2,
+          "points": 1
+        },
+        {
+          "id": "b1-h5-2",
+          "kind": "TRUE_FALSE",
+          "sharedContextId": "b1-h5-1",
+          "prompt": "Am Wochenende soll es schlechter werden.",
+          "options": ["Richtig", "Falsch"],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b1-h6-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте сообщение в аэропорту.",
+          "audioText": "Letzter Aufruf für Passagiere des Fluges LH zwei-vier-fünf nach Wien. Bitte begeben Sie sich umgehend zum Gate B zwölf. Das Flugzeug wird in wenigen Minuten schließen.",
+          "maxPlays": 1,
+          "prompt": "Welcher Flug wird ausgerufen?",
+          "options": ["LH 145 nach Wien", "LH 245 nach Wien", "LH 245 nach Berlin", "LH 254 nach Wien"],
+          "correctIndex": 1,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "b1-schreiben",
+      "name": "Schreiben",
+      "description": "Письмо: одно полуформальное сообщение по одной из реальных ситуаций.",
+      "durationMinutes": 30,
+      "maxScore": 15,
+      "minScore": 8,
+      "items": [
+        {
+          "id": "b1-s1",
+          "kind": "WRITING",
+          "instruction": "Напишите полуформальное письмо. Минимум 80 слов. Раскройте все четыре пункта, используйте подходящее обращение и прощание.",
+          "prompt": "Sie haben vor einem Monat in einem Online-Shop einen Kopfhörer gekauft. Nach zwei Wochen funktioniert er nicht mehr richtig — der linke Lautsprecher ist sehr leise. Schreiben Sie eine E-Mail an den Kundenservice.\n\n• Beschreiben Sie das Problem genau.\n• Nennen Sie das Bestelldatum und die Bestellnummer (Sie können sich eine ausdenken).\n• Sagen Sie, was Sie erwarten (Reparatur, Austausch, Geld zurück).\n• Bitten Sie um eine schnelle Antwort.",
+          "minWords": 80,
+          "maxWords": 180,
+          "rubric": [
+            "Все четыре пункта раскрыты",
+            "Полуформальный регистр (подходящее обращение, прощание)",
+            "Грамматика B1: придаточные с weil/dass/wenn, Perfekt и Präteritum",
+            "Лексика по теме покупок и жалоб",
+            "Связность (Konnektoren: außerdem, deshalb, trotzdem)"
+          ],
+          "points": 15
+        }
+      ]
+    },
+    {
+      "id": "b1-sprechen",
+      "name": "Sprechen",
+      "description": "Устная часть: монолог по теме B1. AI оценивает речь после Speech-to-Text.",
+      "durationMinutes": 8,
+      "maxScore": 10,
+      "minScore": 5,
+      "items": [
+        {
+          "id": "b1-sp1",
+          "kind": "SPEAKING",
+          "instruction": "Прослушайте задание и говорите минимум 90 секунд. Запись будет распознана и оценена AI по критериям B1.",
+          "prompt": "Thema: 'Leben in der Stadt oder auf dem Land?' Sprechen Sie zu folgenden Punkten:\n\n• Wo wohnen Sie selbst und warum?\n• Welche Vorteile hat das Leben in der Stadt?\n• Welche Vorteile hat das Leben auf dem Land?\n• Was würden Sie wählen, wenn Sie umziehen müssten? Begründen Sie.",
+          "speakingSeconds": 120,
+          "rubric": [
+            "Все четыре подпункта раскрыты",
+            "Аргументация с примерами (weil, deshalb, zum Beispiel)",
+            "Грамматика B1 (Konjunktiv II, придаточные)",
+            "Связность речи и переходы",
+            "Достаточный словарный запас"
+          ],
+          "points": 10
+        }
+      ]
+    }
+  ]
+}

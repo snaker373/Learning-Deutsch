@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   MessageCircle,
   BookOpenCheck,
+  GraduationCap,
   Library,
   Trophy
 } from "lucide-react";
@@ -14,12 +15,17 @@ import { cn } from "@/lib/utils";
 const TABS = [
   { href: "/dashboard",    label: "Главная",  icon: LayoutDashboard },
   { href: "/chat",         label: "Чат",      icon: MessageCircle },
+  { href: "/exams",        label: "Экзамены", icon: GraduationCap },
   { href: "/dictionary",   label: "Словарь",  icon: BookOpenCheck },
-  { href: "/vocabulary",   label: "Карточки", icon: Library },
   { href: "/achievements", label: "Награды",  icon: Trophy }
 ];
 
 const HIDE_ON = ["/", "/login", "/register", "/onboarding"];
+
+// During an exam attempt the tabbar would distract from the timer and
+// invite accidental tap-outs, so we hide it on /exams/{id}/take.
+// /exams, /exams/{id}, and /exams/result/{id} keep it.
+const EXAM_TAKE_RE = /^\/exams\/[^/]+\/take(\/|$)/;
 
 /**
  * Editorial mobile tabbar: flat, top-bordered strip pinned to the bottom.
@@ -28,6 +34,7 @@ const HIDE_ON = ["/", "/login", "/register", "/onboarding"];
 export function MobileTabbar() {
   const pathname = usePathname() ?? "/";
   if (HIDE_ON.some((p) => pathname === p)) return null;
+  if (EXAM_TAKE_RE.test(pathname)) return null;
 
   return (
     <nav

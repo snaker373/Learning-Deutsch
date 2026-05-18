@@ -18,6 +18,7 @@ import {
   Headphones,
   LineChart,
   Trophy,
+  GraduationCap,
   LogOut,
   Flame,
   Search
@@ -28,6 +29,7 @@ const NAV = [
   { href: "/chat",         label: "Чат",        icon: MessageCircle },
   { href: "/dictionary",   label: "Словарь",    icon: BookOpenCheck },
   { href: "/lessons",      label: "Уроки",      icon: BookOpen },
+  { href: "/exams",        label: "Экзамены",   icon: GraduationCap },
   { href: "/vocabulary",   label: "Карточки",   icon: Library },
   { href: "/speaking",     label: "Речь",       icon: Mic },
   { href: "/listening",    label: "Аудио",      icon: Headphones },

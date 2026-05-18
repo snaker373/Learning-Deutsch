@@ -54,6 +54,7 @@ public class SecurityConfig {
                     "/api/health",
                     "/api/dictionary/**",
                     "/api/lessons/**",
+                    "/api/exams/**",
                     "/ws/**",
                     "/error"
                 ).permitAll()

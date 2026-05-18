@@ -1,0 +1,437 @@
+{
+  "code": "ld-c1-hochschule",
+  "level": "C1",
+  "title": "Mock-Test C1 · Hochschule",
+  "description": "Имитационный экзамен уровня C1 по структуре telc Deutsch C1 Hochschule. Полностью оригинальный академический контент.",
+  "style": "telc-style",
+  "durationMinutes": 195,
+  "passingPercent": 60,
+  "rules": [
+    "Подсказки во время экзамена не показываются.",
+    "Каждая часть имеет свой таймер — он не останавливается.",
+    "Вернуться к предыдущей части нельзя.",
+    "AI оценивает письменные и устные ответы по академическим критериям C1."
+  ],
+  "sections": [
+    {
+      "id": "c1-lesen",
+      "name": "Lesen",
+      "description": "Чтение: научно-публицистические тексты, академический регистр.",
+      "durationMinutes": 70,
+      "maxScore": 20,
+      "minScore": 10,
+      "items": [
+        {
+          "id": "c1-l1-1",
+          "kind": "MCQ",
+          "instruction": "Прочитайте отрывок из научно-публицистической статьи и выберите правильный ответ.",
+          "context": "Künstliche Intelligenz und das Bildungswesen: zwischen Beschleunigung und Entmündigung\n\nDer rasante Einzug künstlicher Intelligenz in den schulischen und universitären Alltag wird gegenwärtig kontrovers diskutiert. Befürworter verweisen darauf, dass adaptive Lernsysteme individuelle Schwächen schneller identifizieren können als jeder einzelne Lehrkraft es vermöchte, und dass dadurch Bildungschancen prinzipiell gerechter verteilt würden. Kritiker hingegen warnen vor einer schleichenden Entmündigung der Lernenden: Wenn algorithmisch zugeschnittene Aufgaben jede produktive Reibung vermeiden, drohe das eigenständige Denken zu verkümmern. Empirische Studien zeichnen ein gemischtes Bild. Während kurzfristige Lerngewinne durch personalisierte Aufgaben statistisch nachweisbar sind, bleibt unklar, ob die so erworbenen Kompetenzen auch auf neue, unstrukturierte Probleme übertragbar sind. Hinzu kommt, dass viele Anbieter ihre Modelle als Geschäftsgeheimnis behandeln, was eine kritische Begutachtung durch unabhängige Forschung erschwert.",
+          "prompt": "Welche Hauptaussage trifft auf den Text zu?",
+          "options": [
+            "KI verbessert Bildung nachweislich in jeder Hinsicht.",
+            "Die Wirkungen von KI im Bildungsbereich sind ambivalent und teilweise unklar.",
+            "KI sollte aus Schulen vollständig entfernt werden.",
+            "Lehrkräfte werden durch adaptive Systeme bald überflüssig."
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "c1-l1-2",
+          "kind": "MCQ",
+          "sharedContextId": "c1-l1-1",
+          "prompt": "Was ist nach Auffassung der Kritiker das zentrale Risiko?",
+          "options": [
+            "Höhere Kosten für Schulen",
+            "Datenschutzverletzungen",
+            "Schwächung des selbstständigen Denkens",
+            "Mangel an Lehrkräften"
+          ],
+          "correctIndex": 2,
+          "points": 1
+        },
+        {
+          "id": "c1-l1-3",
+          "kind": "MCQ",
+          "sharedContextId": "c1-l1-1",
+          "prompt": "Welche methodische Schwierigkeit bei der Bewertung wird genannt?",
+          "options": [
+            "Mangelnde Schülerzahlen in Studien",
+            "Geschlossene, nicht überprüfbare Modelle der Anbieter",
+            "Zu hohe Kosten für Forschung",
+            "Politische Eingriffe in die Wissenschaft"
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "c1-l1-4",
+          "kind": "TRUE_FALSE",
+          "sharedContextId": "c1-l1-1",
+          "prompt": "Es ist eindeutig nachgewiesen, dass durch KI erworbene Kompetenzen auf neue Probleme übertragbar sind.",
+          "options": ["Richtig", "Falsch"],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "c1-l1-5",
+          "kind": "MCQ",
+          "sharedContextId": "c1-l1-1",
+          "prompt": "Was bedeutet im Text 'produktive Reibung' am ehesten?",
+          "options": [
+            "Konflikte zwischen Lehrkräften und Schülern",
+            "Wirtschaftlicher Wettbewerb zwischen Anbietern",
+            "Herausfordernde, nicht maßgeschneiderte Aufgaben, an denen Lernende wachsen",
+            "Technische Probleme der Software"
+          ],
+          "correctIndex": 2,
+          "points": 1
+        },
+        {
+          "id": "c1-l2-match",
+          "kind": "MATCH",
+          "instruction": "Сопоставьте тезисы (1–6) с подходящими академическими ситуациями (A–F).",
+          "matchSources": [
+            "Eine Studentin sucht einen Auslandssemester-Aufenthalt mit thematischem Bezug zu Klimaforschung.",
+            "Ein Doktorand möchte eine internationale Konferenz besuchen, kann sich aber die Reisekosten nicht leisten.",
+            "Eine Bachelor-Studentin braucht Hilfe bei der Strukturierung ihrer Abschlussarbeit.",
+            "Ein Postdoc plant, eine eigene Arbeitsgruppe aufzubauen.",
+            "Ein internationaler Student möchte sein wissenschaftliches Deutsch verbessern.",
+            "Eine Studentin interessiert sich für Ehrenamt im akademischen Umfeld."
+          ],
+          "matchTargets": [
+            "A · Reisestipendium der Forschungsgesellschaft für Nachwuchswissenschaftler*innen.",
+            "B · Schreibwerkstatt der Universitätsbibliothek: individuelle Beratung zur Abschlussarbeit.",
+            "C · Erasmus-Programm 'Climate Lab' an Partneruniversitäten in Skandinavien.",
+            "D · Tutorenprogramm für Studienanfänger — Engagement neben dem Studium.",
+            "E · Emmy-Noether-Programm: Aufbau einer eigenen Forschungsgruppe.",
+            "F · Kurs 'Wissenschaftssprache Deutsch' am Sprachenzentrum."
+          ],
+          "correctMatches": [2, 0, 1, 4, 5, 3],
+          "points": 6
+        },
+        {
+          "id": "c1-l3-1",
+          "kind": "MCQ",
+          "instruction": "Прочитайте академическую рецензию.",
+          "context": "Die kürzlich erschienene Monographie von Professor Albrecht setzt einen wichtigen Akzent in der Debatte um die Entwicklung urbaner Räume. Während frühere Arbeiten die Stadt vornehmlich als ökonomisches Konstrukt betrachteten, rückt Albrecht den symbolischen und narrativen Charakter städtischer Lebenswelten in den Vordergrund. Methodisch kombiniert sie qualitative Interviews mit historisch-diskursanalytischen Verfahren — ein ambitioniertes, an manchen Stellen jedoch nicht restlos überzeugendes Vorgehen. Insbesondere die quantitative Dimension bleibt bedauerlicherweise unterbelichtet. Trotz dieses Einwands ist das Werk eine bereichernde Lektüre und dürfte in der Stadtsoziologie kaum zu umgehen sein.",
+          "prompt": "Wie bewertet der Rezensent das Werk insgesamt?",
+          "options": [
+            "Eindeutig negativ",
+            "Wichtig und bereichernd, aber methodisch nicht ohne Schwäche",
+            "Belanglos und veraltet",
+            "Zu kurz für eine wissenschaftliche Arbeit"
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "c1-l3-2",
+          "kind": "MCQ",
+          "sharedContextId": "c1-l3-1",
+          "prompt": "Was kritisiert der Rezensent konkret?",
+          "options": [
+            "Die Sprache des Buchs",
+            "Den Mangel an quantitativer Analyse",
+            "Die geringe Originalität",
+            "Den hohen Preis"
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "c1-l3-3",
+          "kind": "MCQ",
+          "sharedContextId": "c1-l3-1",
+          "prompt": "Was bedeutet 'kaum zu umgehen' im Schlusssatz?",
+          "options": [
+            "Schwer zu verstehen",
+            "Sehr lang",
+            "In Zukunft praktisch unverzichtbar in der Diskussion",
+            "Schwer im Buchhandel zu finden"
+          ],
+          "correctIndex": 2,
+          "points": 1
+        },
+        {
+          "id": "c1-l4-cloze1",
+          "kind": "CLOZE",
+          "instruction": "Заполните пропуск точно одним словом. Учитывайте академический регистр.",
+          "prompt": "Die Ergebnisse stehen ___ Einklang mit der eingangs formulierten Hypothese.",
+          "acceptableAnswers": ["im"],
+          "points": 1
+        },
+        {
+          "id": "c1-l4-cloze2",
+          "kind": "CLOZE",
+          "instruction": "Вставьте подходящее слово.",
+          "prompt": "Angesichts ___ Datenlage erscheint eine endgültige Bewertung verfrüht.",
+          "acceptableAnswers": ["der"],
+          "points": 1
+        },
+        {
+          "id": "c1-l4-cloze3",
+          "kind": "CLOZE",
+          "instruction": "Заполните пропуск союзом.",
+          "prompt": "___ die Methode innovativ ist, fehlt es ihr an empirischer Tiefe.",
+          "acceptableAnswers": ["obwohl", "obgleich", "obschon"],
+          "points": 1
+        },
+        {
+          "id": "c1-l4-cloze4",
+          "kind": "CLOZE",
+          "instruction": "Вставьте предлог.",
+          "prompt": "Die Studie weist ___ einen klaren Trend hin.",
+          "acceptableAnswers": ["auf"],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "c1-hoeren",
+      "name": "Hören",
+      "description": "Аудирование: лекция, дискуссия, академическое интервью.",
+      "durationMinutes": 40,
+      "maxScore": 14,
+      "minScore": 7,
+      "items": [
+        {
+          "id": "c1-h1-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте отрывок академической лекции.",
+          "audioText": "Meine Damen und Herren, in der heutigen Sitzung möchte ich auf einen weit verbreiteten Mythos eingehen — die Vorstellung, dass Mehrsprachigkeit grundsätzlich kognitive Vorteile bringt. Tatsächlich zeigen jüngere Replikationsstudien ein deutlich differenzierteres Bild: Während mehrsprachige Kinder bei manchen exekutiven Funktionen leicht besser abschneiden, sind die Effekte oft kleiner als ursprünglich angenommen und stark vom sozioökonomischen Hintergrund moderiert. Das bedeutet keineswegs, dass Mehrsprachigkeit nutzlos wäre — wohl aber, dass wir ihre Wirkung in der Forschung jahrelang überschätzt haben.",
+          "maxPlays": 2,
+          "prompt": "Was ist die zentrale These der Sprecherin?",
+          "options": [
+            "Mehrsprachigkeit ist kognitiv nutzlos.",
+            "Die kognitiven Vorteile von Mehrsprachigkeit wurden bisher überschätzt.",
+            "Nur sozial benachteiligte Kinder profitieren von Mehrsprachigkeit.",
+            "Mehrsprachigkeit verbessert ausschließlich das Gedächtnis."
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "c1-h1-2",
+          "kind": "MCQ",
+          "sharedContextId": "c1-h1-1",
+          "prompt": "Welche Variable spielt nach den Studien eine wichtige moderierende Rolle?",
+          "options": [
+            "Das Geschlecht der Kinder",
+            "Der sozioökonomische Hintergrund",
+            "Die Anzahl der gesprochenen Sprachen",
+            "Das Alter beim Spracherwerb"
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "c1-h1-3",
+          "kind": "TRUE_FALSE",
+          "sharedContextId": "c1-h1-1",
+          "prompt": "Die Sprecherin behauptet, Mehrsprachigkeit sei nutzlos.",
+          "options": ["Richtig", "Falsch"],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "c1-h2-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте академическую дискуссию.",
+          "audioText": "Moderator: Frau Professorin Wagner, Sie plädieren seit Jahren für eine Reform der Promotionsstruktur. — Wagner: Ja, das gegenwärtige System ist intransparent und stark vom Wohlwollen einzelner Betreuer abhängig. Ich befürworte strukturierte Promotionsprogramme nach angelsächsischem Vorbild. — Herr Doktor Brandt: Die Idee mag gut klingen, übersieht aber, dass deutsche Promotionen traditionell durch hohe individuelle Forschungsfreiheit gekennzeichnet sind. Strukturierung darf nicht in Bürokratisierung umschlagen. — Wagner: Genau das versuchen die besten Programme zu vermeiden — durch klare Meilensteine ohne unnötige Pflichtveranstaltungen.",
+          "maxPlays": 2,
+          "prompt": "Was wirft Doktor Brandt der Idee struktureller Programme vor?",
+          "options": [
+            "Sie sei zu teuer.",
+            "Sie könne in Bürokratisierung umschlagen.",
+            "Sie sei in Deutschland verboten.",
+            "Sie funktioniere nur in den Naturwissenschaften."
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "c1-h2-2",
+          "kind": "MCQ",
+          "sharedContextId": "c1-h2-1",
+          "prompt": "Wie reagiert Wagner auf diesen Einwand?",
+          "options": [
+            "Sie räumt ein, ihre Position sei falsch.",
+            "Sie verweist auf Programme, die Bürokratie minimieren.",
+            "Sie wechselt das Thema.",
+            "Sie schlägt eine Pause vor."
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "c1-h2-3",
+          "kind": "MCQ",
+          "sharedContextId": "c1-h2-1",
+          "prompt": "Was kritisiert Wagner am gegenwärtigen System am stärksten?",
+          "options": [
+            "Die Sprache der Dissertationen",
+            "Die zu kurzen Fristen",
+            "Intransparenz und Abhängigkeit von einzelnen Betreuern",
+            "Die fehlenden Drittmittel"
+          ],
+          "correctIndex": 2,
+          "points": 1
+        },
+        {
+          "id": "c1-h3-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте интервью с экономистом.",
+          "audioText": "Moderator: Frau Doktor Lindner, ist die Inflation der zurückliegenden Jahre ein vorübergehendes Phänomen oder ein langfristiger Strukturwandel? — Lindner: Das ist eine berechtigte Frage. Kurzfristig spielten externe Schocks eine entscheidende Rolle, etwa Energiepreise und Lieferketten. Mittelfristig sehen wir aber auch strukturelle Verschiebungen: alternde Gesellschaften, fragmentierte Globalisierung, ökologische Transformation. Diese Faktoren werden den Preisauftrieb wahrscheinlich auf moderatem Niveau aufrechterhalten — eine Rückkehr zur 'Niedrigzins-Welt' der 2010er Jahre halte ich für unwahrscheinlich.",
+          "maxPlays": 2,
+          "prompt": "Wie ordnet Doktor Lindner die Inflation ein?",
+          "options": [
+            "Als rein kurzfristiges Phänomen",
+            "Als Folge ausschließlich politischer Entscheidungen",
+            "Als Mischung aus kurzfristigen Schocks und strukturellen Veränderungen",
+            "Als Resultat falscher Geldpolitik der Zentralbanken"
+          ],
+          "correctIndex": 2,
+          "points": 1
+        },
+        {
+          "id": "c1-h3-2",
+          "kind": "MCQ",
+          "sharedContextId": "c1-h3-1",
+          "prompt": "Welche dieser Tendenzen nennt Lindner NICHT?",
+          "options": [
+            "Alternde Gesellschaften",
+            "Fragmentierte Globalisierung",
+            "Ökologische Transformation",
+            "Massenmigration nach Europa"
+          ],
+          "correctIndex": 3,
+          "points": 1
+        },
+        {
+          "id": "c1-h3-3",
+          "kind": "TRUE_FALSE",
+          "sharedContextId": "c1-h3-1",
+          "prompt": "Lindner erwartet eine Rückkehr zur Niedrigzinswelt der 2010er Jahre.",
+          "options": ["Richtig", "Falsch"],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "c1-h4-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте короткий научный новостной сюжет.",
+          "audioText": "Ein internationales Forscherteam hat in einer aktuellen Veröffentlichung neue Erkenntnisse zur Plastik-Verschmutzung der Tiefsee vorgelegt. Demnach finden sich Mikroplastik-Partikel mittlerweile selbst in über sechstausend Meter Tiefe — ein Befund, der frühere Annahmen einer relativ unberührten Tiefsee-Ökologie eindeutig widerlegt. Die Autorinnen fordern eine Anpassung internationaler Schutzabkommen.",
+          "maxPlays": 2,
+          "prompt": "Was widerlegt die Studie?",
+          "options": [
+            "Die Existenz von Mikroplastik",
+            "Die Annahme, die Tiefsee sei ein relativ unberührtes Ökosystem",
+            "Die Notwendigkeit internationaler Abkommen",
+            "Die Sechstausend-Meter-Marke der Tiefsee"
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "c1-h4-2",
+          "kind": "MCQ",
+          "sharedContextId": "c1-h4-1",
+          "prompt": "Was fordern die Autorinnen?",
+          "options": [
+            "Mehr Forschungsgelder",
+            "Anpassung internationaler Schutzabkommen",
+            "Verbot von Tiefsee-Forschung",
+            "Schließung industrieller Häfen"
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "c1-h5-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте короткое объявление в библиотеке.",
+          "audioText": "Achtung an alle Nutzerinnen und Nutzer der Universitätsbibliothek: Wegen Wartungsarbeiten am Katalogsystem sind Online-Recherche und Verlängerungen am kommenden Samstag von acht bis vierzehn Uhr nicht verfügbar. Wir bitten um Ihr Verständnis und empfehlen, Ausleihen rechtzeitig zu erledigen.",
+          "maxPlays": 1,
+          "prompt": "Welcher Service ist betroffen?",
+          "options": [
+            "Die gesamte Bibliothek schließt.",
+            "Lediglich der Lesesaal ist gesperrt.",
+            "Online-Recherche und Verlängerung sind zeitweise nicht möglich.",
+            "Bücher dürfen nicht ausgeliehen werden."
+          ],
+          "correctIndex": 2,
+          "points": 1
+        },
+        {
+          "id": "c1-h6-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте отрывок из рабочей встречи.",
+          "audioText": "Vorsitzender: Wenn ich es zusammenfassen darf — wir sind uns einig, dass das Pilotprojekt verlängert wird, allerdings unter zwei Bedingungen: Erstens muss die Datenqualität durch ein externes Audit überprüft werden. Zweitens werden zusätzliche Mittel nur dann freigegeben, wenn das Audit positiv ausfällt. Sehe ich das richtig? — Mehrere Stimmen: Ja, einverstanden.",
+          "maxPlays": 2,
+          "prompt": "Welche Bedingungen wurden vereinbart?",
+          "options": [
+            "Externes Audit und neue Mittel an positives Audit gebunden",
+            "Sofortige Auszahlung neuer Mittel ohne Bedingungen",
+            "Komplette Beendigung des Pilotprojekts",
+            "Nur ein neuer Vertrag mit dem Auditor"
+          ],
+          "correctIndex": 0,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "c1-schreiben",
+      "name": "Schreiben",
+      "description": "Письмо: академическое эссе с интерпретацией данных и аргументацией.",
+      "durationMinutes": 60,
+      "maxScore": 22,
+      "minScore": 11,
+      "items": [
+        {
+          "id": "c1-s1",
+          "kind": "WRITING",
+          "instruction": "Напишите академическое эссе. Минимум 250 слов. Используйте C1-регистр (Konjunktiv I в косвенной речи, Passiv, номинальный стиль, чёткая структура).",
+          "prompt": "Verfassen Sie einen wissenschaftlich orientierten Text zum Thema 'Open Access in der Wissenschaft — Chance oder Gefahr für die Qualität?'. Berücksichtigen Sie folgende Aspekte:\n\n• Definieren Sie kurz Open Access und beschreiben Sie den aktuellen Trend.\n• Diskutieren Sie zwei zentrale Argumente für Open Access (z. B. Zugang, Sichtbarkeit, Steuermittel).\n• Diskutieren Sie zwei zentrale Argumente dagegen oder Risiken (z. B. Qualitätssicherung, Predatory Journals, Finanzierung).\n• Formulieren Sie eine begründete eigene Position.\n• Schließen Sie mit einer kurzen Empfehlung für Forschende oder Politik.\n\nVerwenden Sie eine sachliche, akademische Sprache und gliedern Sie den Text in deutlich erkennbare Absätze.",
+          "minWords": 250,
+          "maxWords": 450,
+          "rubric": [
+            "Чёткая академическая структура (введение, аргументы за/против, позиция, заключение)",
+            "Сложная грамматика C1: Passiv, Konjunktiv I/II, Nominalstil, Partizipialkonstruktionen",
+            "Точная связная аргументация с примерами и оговорками",
+            "Академическая лексика: berücksichtigen, in Anbetracht, mithin, demzufolge",
+            "Регистр последовательно научный, без разговорных выражений",
+            "Konnektoren высокого уровня: gleichwohl, mithin, indessen, freilich, zumal"
+          ],
+          "points": 22
+        }
+      ]
+    },
+    {
+      "id": "c1-sprechen",
+      "name": "Sprechen",
+      "description": "Устная часть: подготовленный академический доклад.",
+      "durationMinutes": 12,
+      "maxScore": 14,
+      "minScore": 7,
+      "items": [
+        {
+          "id": "c1-sp1",
+          "kind": "SPEAKING",
+          "instruction": "Подготовленный академический доклад. Говорите минимум 3 минуты. Запись будет распознана и оценена AI по критериям C1.",
+          "prompt": "Halten Sie einen Kurzvortrag (3–4 Minuten) zum Thema 'Globalisierung und kulturelle Identität'. Strukturieren Sie wie folgt:\n\n• Einleitung: Begriffsklärung und Relevanz des Themas.\n• These: Beschleunigt Globalisierung den Verlust kultureller Vielfalt — oder schafft sie neue, hybride Identitäten?\n• Argumente für Ihre These (mindestens zwei mit Beispielen).\n• Mögliche Gegenargumente und differenzierte Erwiderung.\n• Fazit mit Ausblick.\n\nAchten Sie auf strukturierte Übergänge, präzise Lexik und klare Argumentation.",
+          "speakingSeconds": 240,
+          "rubric": [
+            "Чёткая академическая структура с переходными формулировками",
+            "Учёт контраргументов и нюансов, а не однобокая позиция",
+            "Сложные синтаксические конструкции, разнообразие коннекторов",
+            "Точная академическая лексика по теме",
+            "Корректный регистр без разговорных оборотов"
+          ],
+          "points": 14
+        }
+      ]
+    }
+  ]
+}

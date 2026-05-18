@@ -1,0 +1,404 @@
+{
+  "code": "ld-b2-beruf",
+  "level": "B2",
+  "title": "Mock-Test B2 · Beruf & Gesellschaft",
+  "description": "Имитационный экзамен уровня B2 по структуре telc Deutsch B2. Полностью оригинальный контент.",
+  "style": "telc-style",
+  "durationMinutes": 165,
+  "passingPercent": 60,
+  "rules": [
+    "Подсказки во время экзамена не показываются.",
+    "Каждая часть имеет свой таймер — он не останавливается.",
+    "Вернуться к предыдущей части нельзя.",
+    "AI оценивает письменные и устные ответы по рубрикам B2."
+  ],
+  "sections": [
+    {
+      "id": "b2-lesen",
+      "name": "Lesen",
+      "description": "Чтение: научно-популярные тексты, статьи, корпоративная переписка.",
+      "durationMinutes": 60,
+      "maxScore": 18,
+      "minScore": 9,
+      "items": [
+        {
+          "id": "b2-l1-1",
+          "kind": "MCQ",
+          "instruction": "Прочитайте статью и выберите правильный ответ.",
+          "context": "Vier-Tage-Woche: Experiment oder Zukunft?\n\nImmer mehr Unternehmen in Deutschland diskutieren über die Vier-Tage-Woche. Eine aktuelle Untersuchung des Instituts für Arbeitsmarktforschung zeigt, dass Mitarbeiter, die nur an vier Tagen arbeiten, oft produktiver sind und seltener krank werden. Allerdings warnen Wirtschaftsverbände: Nicht jede Branche eignet sich für dieses Modell. Besonders im Gesundheitswesen und in der Industrie sei eine Reduzierung der Arbeitstage schwer umzusetzen, ohne neue Mitarbeiter einzustellen. Befürworter halten dem entgegen, dass auch in diesen Branchen flexible Modelle möglich seien — entscheidend sei der politische Wille. In Skandinavien wurden ähnliche Modelle bereits erfolgreich getestet.",
+          "prompt": "Was ist die Hauptaussage des Textes?",
+          "options": [
+            "Die Vier-Tage-Woche ist nur in Skandinavien sinnvoll.",
+            "Die Vier-Tage-Woche bietet Vorteile, ist aber nicht überall einfach umzusetzen.",
+            "Mitarbeiter mit Vier-Tage-Woche sind weniger produktiv.",
+            "Wirtschaftsverbände lehnen das Modell vollständig ab."
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b2-l1-2",
+          "kind": "MCQ",
+          "sharedContextId": "b2-l1-1",
+          "prompt": "Welche Branchen sind laut Text besonders skeptisch?",
+          "options": [
+            "IT und Marketing",
+            "Bildung und Wissenschaft",
+            "Gesundheitswesen und Industrie",
+            "Tourismus und Gastronomie"
+          ],
+          "correctIndex": 2,
+          "points": 1
+        },
+        {
+          "id": "b2-l1-3",
+          "kind": "TRUE_FALSE",
+          "sharedContextId": "b2-l1-1",
+          "prompt": "Befürworter sagen, das Modell sei in jeder Branche unmöglich.",
+          "options": ["Richtig", "Falsch"],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b2-l1-4",
+          "kind": "MCQ",
+          "sharedContextId": "b2-l1-1",
+          "prompt": "Wovon hängt nach Meinung der Befürworter der Erfolg ab?",
+          "options": [
+            "Vom Wetter",
+            "Vom politischen Willen",
+            "Von der Größe der Firma",
+            "Von der Branche allein"
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b2-l2-1",
+          "kind": "MCQ",
+          "instruction": "Прочитайте мнения трёх людей по теме «удалённая работа».",
+          "context": "Person A (Lukas, 32, IT): 'Homeoffice ist für mich ein Segen. Ich spare jeden Tag eineinhalb Stunden Pendeln und kann konzentrierter arbeiten als im Großraumbüro. Allerdings vermisse ich manchmal den persönlichen Kontakt.'\n\nPerson B (Petra, 45, Personalleiterin): 'Aus Sicht meines Unternehmens ist Homeoffice eine Herausforderung. Es funktioniert nur, wenn klare Regeln und Vertrauen da sind. Wir machen einen Mittelweg: zwei Tage zu Hause, drei im Büro.'\n\nPerson C (Hassan, 28, Architekt): 'Bei uns ist reines Homeoffice unmöglich, weil wir am Modell arbeiten und mit Kollegen abstimmen müssen. Dafür haben wir flexible Arbeitszeiten — das hilft ähnlich wie Homeoffice.'",
+          "prompt": "Wer hält Homeoffice grundsätzlich für sehr positiv?",
+          "options": ["Lukas", "Petra", "Hassan", "Niemand"],
+          "correctIndex": 0,
+          "points": 1
+        },
+        {
+          "id": "b2-l2-2",
+          "kind": "MCQ",
+          "sharedContextId": "b2-l2-1",
+          "prompt": "Wer betont, dass klare Regeln nötig sind?",
+          "options": ["Lukas", "Petra", "Hassan", "Alle drei"],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b2-l2-3",
+          "kind": "MCQ",
+          "sharedContextId": "b2-l2-1",
+          "prompt": "Wer kann praktisch nicht im Homeoffice arbeiten?",
+          "options": ["Lukas", "Petra", "Hassan", "Niemand"],
+          "correctIndex": 2,
+          "points": 1
+        },
+        {
+          "id": "b2-l3-match",
+          "kind": "MATCH",
+          "instruction": "Шесть людей ищут информацию. Подберите им подходящие тексты.",
+          "matchSources": [
+            "Sara plant nach dem Master eine Promotion in Biologie.",
+            "Tobias möchte eine ehrenamtliche Tätigkeit neben dem Beruf.",
+            "Frau Vogel sucht Förderung für ihr kleines Start-up.",
+            "Karim braucht ein Praktikum für sein Soziologie-Studium.",
+            "Frau Bauer will berufsbegleitend einen MBA machen.",
+            "Marina interessiert sich für Sprachreisen für Erwachsene."
+          ],
+          "matchTargets": [
+            "A · Stipendium für Doktorarbeiten in den Naturwissenschaften, Bewerbungsfrist 1. Oktober.",
+            "B · Freiwilligendienst im Alten- und Pflegeheim — flexible Stunden am Abend möglich.",
+            "C · Förderprogramm 'Jung & Selbstständig' der KfW: bis zu 25 000 € für Existenzgründer.",
+            "D · Bezahlte Praktika im Bereich Sozialforschung am Institut für Stadtentwicklung.",
+            "E · Berufsbegleitendes MBA-Programm der Universität Köln, 18 Monate, Wochenenden.",
+            "F · Sprachreisen Mallorca für Berufstätige ab 30 — Spanisch oder Englisch, 2 Wochen."
+          ],
+          "correctMatches": [0, 1, 2, 3, 4, 5],
+          "points": 6
+        },
+        {
+          "id": "b2-l4-1",
+          "kind": "MCQ",
+          "instruction": "Прочитайте отрывок из деловой переписки.",
+          "context": "Sehr geehrte Damen und Herren,\n\nim Anschluss an unser gestriges Telefonat möchte ich Ihnen die wesentlichen Punkte zusammenfassen. Wie besprochen, übernehmen wir die Lieferung der Komponenten bis spätestens 15. Juli, vorausgesetzt, dass die Anzahlung von 30 % bis zum 30. Juni eingegangen ist. Sollte sich die Anzahlung verzögern, müssten wir den Liefertermin entsprechend anpassen. Die endgültige Rechnung erhalten Sie nach Abnahme der Ware.\n\nFür Rückfragen stehe ich Ihnen jederzeit gern zur Verfügung.\n\nMit freundlichen Grüßen\nDr. Klaus Rüdiger",
+          "prompt": "Welche Bedingung ist mit dem Liefertermin verbunden?",
+          "options": [
+            "Die Lieferung erfolgt nur bei vollständiger Zahlung im Voraus.",
+            "Der Liefertermin gilt nur, wenn die Anzahlung rechtzeitig eingeht.",
+            "Die Komponenten werden nur nach Abnahme verschickt.",
+            "Der Liefertermin ist unabhängig von der Zahlung."
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b2-l4-2",
+          "kind": "MCQ",
+          "sharedContextId": "b2-l4-1",
+          "prompt": "Wann wird die Endrechnung gestellt?",
+          "options": [
+            "Zusammen mit der Anzahlung",
+            "Vor der Lieferung",
+            "Nach Abnahme der Ware",
+            "Erst im nächsten Quartal"
+          ],
+          "correctIndex": 2,
+          "points": 1
+        },
+        {
+          "id": "b2-l5-cloze1",
+          "kind": "CLOZE",
+          "instruction": "Заполните пропуск точно одним словом.",
+          "prompt": "Trotz ___ schlechten Wetters fand das Konzert statt.",
+          "acceptableAnswers": ["des"],
+          "points": 1
+        },
+        {
+          "id": "b2-l5-cloze2",
+          "kind": "CLOZE",
+          "instruction": "Вставьте подходящее слово.",
+          "prompt": "Je länger ich darüber nachdenke, ___ unsicherer werde ich.",
+          "acceptableAnswers": ["desto", "umso"],
+          "points": 1
+        },
+        {
+          "id": "b2-l5-cloze3",
+          "kind": "CLOZE",
+          "instruction": "Вставьте союз.",
+          "prompt": "Sie hat den Job angenommen, ___ das Gehalt nicht ideal war.",
+          "acceptableAnswers": ["obwohl"],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "b2-hoeren",
+      "name": "Hören",
+      "description": "Аудирование: интервью, дискуссия, новости.",
+      "durationMinutes": 30,
+      "maxScore": 12,
+      "minScore": 6,
+      "items": [
+        {
+          "id": "b2-h1-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте интервью с экспертом.",
+          "audioText": "Moderator: Frau Doktor Werner, Sie forschen seit zwanzig Jahren zum Thema gesunde Ernährung. Was raten Sie heutigen Eltern? — Doktor Werner: Mein wichtigster Rat ist: weniger verarbeitete Produkte, mehr frisches Gemüse und Vollkorn. Aber genauso wichtig wie das Was ist das Wie. Kinder lernen Essgewohnheiten am Tisch — wenn die Familie regelmäßig zusammen isst und dabei kein Smartphone benutzt wird, ist das fast wichtiger als die Menge an Gemüse auf dem Teller.",
+          "maxPlays": 2,
+          "prompt": "Was ist nach Doktor Werner besonders wichtig?",
+          "options": [
+            "Möglichst viel Gemüse essen",
+            "Vollkornprodukte morgens und abends",
+            "Wie und in welcher Atmosphäre Kinder essen",
+            "Smartphones im Kinderzimmer verbieten"
+          ],
+          "correctIndex": 2,
+          "points": 1
+        },
+        {
+          "id": "b2-h1-2",
+          "kind": "TRUE_FALSE",
+          "sharedContextId": "b2-h1-1",
+          "prompt": "Doktor Werner findet, dass die Menge des Gemüses am wichtigsten ist.",
+          "options": ["Richtig", "Falsch"],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b2-h2-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте дискуссию в радиостудии.",
+          "audioText": "Moderatorin: Heute geht es um das Thema Elektroautos. Herr Schmidt, Sie sind eher skeptisch? — Herr Schmidt: Ja, weil die Produktion der Batterien viel Energie und seltene Rohstoffe verbraucht. Erst nach circa fünfzig tausend Kilometern ist ein E-Auto wirklich umweltfreundlicher als ein moderner Diesel. — Frau Becker: Das stimmt nur teilweise. Mit Strom aus erneuerbaren Quellen ist die Bilanz schon nach zwanzig tausend Kilometern positiv. Außerdem werden die Batterien immer effizienter. — Herr Schmidt: Das ist optimistisch. Wir dürfen die soziale Komponente nicht vergessen — die Rohstoffe werden oft unter problematischen Bedingungen gewonnen.",
+          "maxPlays": 2,
+          "prompt": "Worüber sind sich Schmidt und Becker einig?",
+          "options": [
+            "Dass E-Autos sofort umweltfreundlicher sind",
+            "Dass die Stromquelle für die Bilanz wichtig ist",
+            "Dass Diesel besser als Elektro ist",
+            "Eigentlich über nichts"
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b2-h2-2",
+          "kind": "MCQ",
+          "sharedContextId": "b2-h2-1",
+          "prompt": "Was kritisiert Schmidt zusätzlich am Ende?",
+          "options": [
+            "Die Reichweite der Autos",
+            "Den hohen Preis",
+            "Die sozialen Bedingungen beim Rohstoffabbau",
+            "Den Mangel an Ladestationen"
+          ],
+          "correctIndex": 2,
+          "points": 1
+        },
+        {
+          "id": "b2-h2-3",
+          "kind": "TRUE_FALSE",
+          "sharedContextId": "b2-h2-1",
+          "prompt": "Frau Becker hält Batterien für eine schlechte Technologie.",
+          "options": ["Richtig", "Falsch"],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b2-h3-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте короткий доклад.",
+          "audioText": "In den letzten zehn Jahren hat sich der Online-Handel in Deutschland mehr als verdoppelt. Allein im vergangenen Jahr wurden Waren im Wert von über achtzig Milliarden Euro über das Internet verkauft. Das bedeutet auch eine wachsende Belastung für die Umwelt — die Zahl der Lieferfahrten in den Innenstädten ist drastisch gestiegen. Einige Städte testen daher gerade Systeme mit zentralen Mikrodepots, von denen aus mit Lastenrädern verteilt wird.",
+          "maxPlays": 2,
+          "prompt": "Welche Lösung wird im Bericht erwähnt?",
+          "options": [
+            "Verbot des Online-Handels in Innenstädten",
+            "Mikrodepots mit Lastenrädern",
+            "Höhere Mehrwertsteuer auf Online-Käufe",
+            "Lieferung nur nachts"
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b2-h3-2",
+          "kind": "MCQ",
+          "sharedContextId": "b2-h3-1",
+          "prompt": "Wie hat sich der Online-Handel laut Bericht entwickelt?",
+          "options": [
+            "Er ist konstant geblieben.",
+            "Er hat sich in zehn Jahren mehr als verdoppelt.",
+            "Er ist um 10 % gewachsen.",
+            "Er sinkt seit fünf Jahren."
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b2-h4-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте разговор в офисе.",
+          "audioText": "Anna: Hast du dir die Präsentation für morgen schon angesehen? — Ben: Ehrlich gesagt, nur die Folien zwei und drei. Ich finde, dass wir den Marktanteil zu optimistisch dargestellt haben. — Anna: Da bin ich nicht so sicher. Aber wir könnten eine vorsichtigere Variante vorbereiten und Frau Klein vor dem Meeting fragen. — Ben: Gute Idee, dann sind wir auf beides vorbereitet.",
+          "maxPlays": 2,
+          "prompt": "Worauf einigen sich Anna und Ben am Ende?",
+          "options": [
+            "Die Folien komplett neu zu machen",
+            "Eine vorsichtigere Variante vorzubereiten und Frau Klein zu fragen",
+            "Das Meeting abzusagen",
+            "Den Marktanteil anders zu berechnen"
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b2-h4-2",
+          "kind": "MCQ",
+          "sharedContextId": "b2-h4-1",
+          "prompt": "Wer hat Bedenken bezüglich der aktuellen Präsentation?",
+          "options": ["Anna", "Ben", "Frau Klein", "Niemand"],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b2-h5-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте новостной сюжет.",
+          "audioText": "Die Bundesregierung hat sich auf einen neuen Klimaplan geeinigt. Bis 2030 sollen die Emissionen um mindestens 65 Prozent gegenüber 1990 sinken. Kritiker aus der Wirtschaft befürchten einen Verlust an Arbeitsplätzen, während Umweltverbände den Plan als wichtigen, aber zu späten Schritt bezeichnen.",
+          "maxPlays": 1,
+          "prompt": "Wie reagieren Umweltverbände?",
+          "options": [
+            "Sie lehnen den Plan vollständig ab.",
+            "Sie halten ihn für wichtig, aber zu spät.",
+            "Sie freuen sich uneingeschränkt.",
+            "Sie kommentieren den Plan nicht."
+          ],
+          "correctIndex": 1,
+          "points": 1
+        },
+        {
+          "id": "b2-h5-2",
+          "kind": "TRUE_FALSE",
+          "sharedContextId": "b2-h5-1",
+          "prompt": "Die Wirtschaft fürchtet einen Verlust an Arbeitsplätzen.",
+          "options": ["Richtig", "Falsch"],
+          "correctIndex": 0,
+          "points": 1
+        },
+        {
+          "id": "b2-h6-1",
+          "kind": "MCQ",
+          "instruction": "Прослушайте телефонный разговор с банком.",
+          "audioText": "Bankberaterin: Guten Tag, Sparkasse Nord, Frau Lukas am Apparat. — Kunde: Guten Tag, mein Name ist Petersen. Ich habe eine Frage zu meinem letzten Kontoauszug — da ist eine Abbuchung über zweihundertneunzig Euro, die ich nicht erkenne. — Bankberaterin: Können Sie mir den genauen Buchungstext nennen? — Kunde: Da steht 'Service International, München'. — Bankberaterin: Ich schaue gleich nach und rufe Sie in zehn Minuten zurück.",
+          "maxPlays": 2,
+          "prompt": "Was ist das Problem von Herrn Petersen?",
+          "options": [
+            "Er hat seine Karte verloren.",
+            "Sein Konto ist überzogen.",
+            "Er erkennt eine Abbuchung nicht.",
+            "Er möchte einen Kredit beantragen."
+          ],
+          "correctIndex": 2,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "b2-schreiben",
+      "name": "Schreiben",
+      "description": "Письмо: формальное письмо или мнение по теме.",
+      "durationMinutes": 45,
+      "maxScore": 18,
+      "minScore": 9,
+      "items": [
+        {
+          "id": "b2-s1",
+          "kind": "WRITING",
+          "instruction": "Напишите формальное письмо. Минимум 150 слов. Используйте подходящий регистр и раскройте все четыре пункта.",
+          "prompt": "Sie haben in einer Zeitung folgende Schlagzeile gelesen: 'Schulen sollten Smartphones komplett verbieten.' Schreiben Sie einen Leserbrief an die Redaktion.\n\n• Beziehen Sie sich kurz auf die Schlagzeile.\n• Nennen Sie zwei Argumente FÜR ein Verbot.\n• Nennen Sie zwei Argumente DAGEGEN.\n• Geben Sie Ihre persönliche Meinung mit Begründung.",
+          "minWords": 150,
+          "maxWords": 280,
+          "rubric": [
+            "Все четыре пункта раскрыты, аргументы конкретны",
+            "Формальный регистр (Sehr geehrte … / Mit freundlichen Grüßen)",
+            "Грамматика B2: Konjunktiv II, придаточные с je…desto, Passiv, Genitiv",
+            "Konnektoren: einerseits/andererseits, jedoch, dennoch, zumal",
+            "Связность абзацев и логичная аргументация"
+          ],
+          "points": 18
+        }
+      ]
+    },
+    {
+      "id": "b2-sprechen",
+      "name": "Sprechen",
+      "description": "Устная часть: монолог по теме B2.",
+      "durationMinutes": 10,
+      "maxScore": 12,
+      "minScore": 6,
+      "items": [
+        {
+          "id": "b2-sp1",
+          "kind": "SPEAKING",
+          "instruction": "Подготовленная презентация. Говорите минимум 2 минуты, лучше 2–3 минуты. Запись будет распознана и оценена AI.",
+          "prompt": "Halten Sie einen kurzen Vortrag zum Thema 'Soziale Netzwerke — Fluch oder Segen?'. Strukturieren Sie Ihren Beitrag wie folgt:\n\n• Einleitung: Beschreiben Sie kurz, wie verbreitet soziale Netzwerke sind.\n• Vorteile (mindestens zwei mit Beispielen).\n• Nachteile (mindestens zwei mit Beispielen).\n• Persönliche Stellungnahme: Wie nutzen Sie soziale Netzwerke und warum?\n• Schluss mit Empfehlung oder Ausblick.",
+          "speakingSeconds": 180,
+          "rubric": [
+            "Чёткая структура с введением, аргументами и заключением",
+            "Конкретные примеры, а не общие фразы",
+            "B2-грамматика: придаточные, Passiv, Konjunktiv II",
+            "Связность речи: erstens/zweitens, einerseits/andererseits, abschließend",
+            "Богатый словарный запас по теме медиа"
+          ],
+          "points": 12
+        }
+      ]
+    }
+  ]
+}
