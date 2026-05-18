@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   MessageCircle,
   BookOpen,
+  BookOpenCheck,
   Library,
   Mic,
   LineChart,
@@ -65,6 +66,7 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
     () => [
       { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, group: "Навигация", run: () => router.push("/dashboard"), keywords: "main home stats" },
       { id: "chat", label: "AI Chat", icon: MessageCircle, group: "Навигация", run: () => router.push("/chat"), keywords: "ai talk speak gpt" },
+      { id: "dictionary", label: "Dictionary", icon: BookOpenCheck, group: "Навигация", run: () => router.push("/dictionary"), keywords: "wörterbuch slovar slovari translate перевод" },
       { id: "lessons", label: "Lessons", icon: BookOpen, group: "Навигация", run: () => router.push("/lessons"), keywords: "course grammar vocab" },
       { id: "vocab", label: "Vocabulary", icon: Library, group: "Навигация", run: () => router.push("/vocabulary"), keywords: "words flashcards srs" },
       { id: "speaking", label: "Speaking Practice", icon: Mic, group: "Навигация", run: () => router.push("/speaking"), keywords: "voice talk pronunciation" },

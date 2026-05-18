@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   MessageCircle,
-  BookOpen,
+  BookOpenCheck,
   Library,
   Trophy
 } from "lucide-react";
@@ -14,8 +14,8 @@ import { cn } from "@/lib/utils";
 const TABS = [
   { href: "/dashboard", label: "Home", icon: LayoutDashboard },
   { href: "/chat", label: "Chat", icon: MessageCircle },
-  { href: "/lessons", label: "Lessons", icon: BookOpen },
-  { href: "/vocabulary", label: "Words", icon: Library },
+  { href: "/dictionary", label: "Dict", icon: BookOpenCheck },
+  { href: "/vocabulary", label: "Cards", icon: Library },
   { href: "/achievements", label: "Awards", icon: Trophy }
 ];
 

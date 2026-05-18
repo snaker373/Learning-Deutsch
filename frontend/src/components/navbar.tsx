@@ -12,6 +12,7 @@ import {
   LayoutDashboard,
   MessageCircle,
   BookOpen,
+  BookOpenCheck,
   Library,
   Mic,
   Headphones,
@@ -26,6 +27,7 @@ import {
 const NAV = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/chat", label: "AI Chat", icon: MessageCircle },
+  { href: "/dictionary", label: "Dictionary", icon: BookOpenCheck },
   { href: "/lessons", label: "Lessons", icon: BookOpen },
   { href: "/vocabulary", label: "Vocab", icon: Library },
   { href: "/speaking", label: "Speaking", icon: Mic },

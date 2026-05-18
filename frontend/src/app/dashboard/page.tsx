@@ -26,6 +26,7 @@ import {
   Circle,
   TrendingUp,
   BookOpen,
+  BookOpenCheck,
   Mic,
   Zap
 } from "lucide-react";
@@ -187,14 +188,18 @@ export default function DashboardPage() {
               </li>
             ))}
           </ul>
-          <div className="mt-4 pt-4 border-t border-slate-200/50 dark:border-white/5 grid grid-cols-3 gap-2 text-center">
+          <div className="mt-4 pt-4 border-t border-slate-200/50 dark:border-white/5 grid grid-cols-4 gap-2 text-center">
             <Link href="/chat" className="glass !p-2 hover:scale-105 transition">
               <Sparkles className="w-4 h-4 mx-auto text-brand-500" />
               <span className="text-[10px] block mt-1">Chat</span>
             </Link>
+            <Link href="/dictionary" className="glass !p-2 hover:scale-105 transition">
+              <BookOpenCheck className="w-4 h-4 mx-auto text-violet-500" />
+              <span className="text-[10px] block mt-1">Dict</span>
+            </Link>
             <Link href="/speaking" className="glass !p-2 hover:scale-105 transition">
               <Mic className="w-4 h-4 mx-auto text-rose-500" />
-              <span className="text-[10px] block mt-1">Speaking</span>
+              <span className="text-[10px] block mt-1">Speak</span>
             </Link>
             <Link href="/lessons" className="glass !p-2 hover:scale-105 transition">
               <BookOpen className="w-4 h-4 mx-auto text-emerald-500" />
